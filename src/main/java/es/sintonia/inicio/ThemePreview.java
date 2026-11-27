@@ -49,8 +49,11 @@ final class ThemePreview extends View {
         float tx=x+side+w*.045f;
         box(c,tx,h*.29f,w*.65f,h*.37f,h*.028f,ink);
         box(c,tx,h*.43f,w*.60f,h*.48f,h*.02f,soft);
-        box(c,x,h*.73f,w*.44f,h*.79f,h*.03f,color);
-        box(c,w*.44f,h*.73f,w*.64f,h*.79f,h*.03f,soft);
+        float controlY=h*.76f,r=Math.min(w*.03f,h*.068f);
+        paint.setColor(soft);
+        c.drawCircle(w*.28f,controlY,r,paint);
+        c.drawCircle(w*.57f,controlY,r,paint);
+        box(c,w*.36f,controlY-r*1.2f,w*.49f,controlY+r*1.2f,r*1.2f,color);
         box(c,w*.71f,h*.1f,w*.716f,h*.9f,0,soft);
         for(int i=0;i<3;i++){
             float cy=h*(.22f+i*.24f);

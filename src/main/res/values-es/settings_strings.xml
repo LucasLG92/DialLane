@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">Silenciar FM</string>
     <string name="main_unmute_fm">Activar sonido FM</string>
-    <string name="main_volume">Volumen</string>
-    <string name="main_hardware_volume">El equipo gestiona el volumen desde sus mandos</string>
     <string name="main_band">Banda</string>
     <string name="main_missing_frequency">Esta emisora no tiene una frecuencia identificada en el sintonizador. Si la recibes por FM en tu zona, puedes guardar su frecuencia local.</string>
     <string name="main_save_frequency">Guardar frecuencia</string>

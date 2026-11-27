@@ -315,12 +315,11 @@ public final class MainActivity extends Activity {
         Cockpit.Now n=now();if(forward&&n.next)c.getTransportControls().skipToNext();
         else if(!forward&&n.previous)c.getTransportControls().skipToPrevious();}
     void radioControls(LinearLayout row,Design d,int size){
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setGravity(Gravity.CENTER);
         radioControl(row,d,size,R.drawable.icon_previous,getString(R.string.previous_station),radio.canStep(false),false,()->seekFm(false));
-        radioControl(row,d,size,radio.isPlaying()?R.drawable.ic_mute:R.drawable.ic_volume,radio.isPlaying()?getString(R.string.main_mute_fm):getString(R.string.main_unmute_fm),
+        radioControl(row,d,size,radio.isPlaying()?R.drawable.icon_pause:R.drawable.icon_play,radio.isPlaying()?getString(R.string.main_mute_fm):getString(R.string.main_unmute_fm),
             radio.isPlaying()?radio.canSilence():radio.canPlay(),true,()->radio.toggle());
         radioControl(row,d,size,R.drawable.icon_next,getString(R.string.next_station),radio.canStep(true),false,()->seekFm(true));
-        radioControl(row,d,size,R.drawable.ic_volume,getString(R.string.main_volume),true,false,this::volume);
     }
     private void radioControl(LinearLayout row,Design d,int size,int id,String name,boolean enabled,boolean main,Runnable go){
         int height=main?size:Math.max(48,size-6);
@@ -328,19 +327,6 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(d.dp(width),d.dp(size));
         if(row.getChildCount()>0)p.leftMargin=d.dp(size<60?6:9);
         row.addView(d.transportControl(id,name,enabled,main,width,height,go),p);
-    }
-    void volume(){
-        if(audio==null || audio.isVolumeFixed()){setting(Settings.ACTION_SOUND_SETTINGS);return;}
-        audio.adjustStreamVolume(AudioManager.STREAM_MUSIC,AudioManager.ADJUST_SAME,AudioManager.FLAG_SHOW_UI);
-    }
-    int volumeMin(){return audio!=null && Build.VERSION.SDK_INT>=28?audio.getStreamMinVolume(AudioManager.STREAM_MUSIC):0;}
-    int volumeMax(){return audio==null?0:audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC);}
-    int volumeLevel(){return audio==null?0:audio.getStreamVolume(AudioManager.STREAM_MUSIC);}
-    boolean adjustableVolume(int min,int max){return audio!=null && !audio.isVolumeFixed() && max>min;}
-    void setVolumeLevel(int level){
-        if(!adjustableVolume(volumeMin(),volumeMax()))return;
-        try{audio.setStreamVolume(AudioManager.STREAM_MUSIC,Math.max(volumeMin(),Math.min(volumeMax(),level)),0);}
-        catch(SecurityException e){message(getString(R.string.main_hardware_volume));}
     }
     void persistVolume(){
         if(shortcuts.getBoolean("rememberVolume",false)&&audio!=null&&!audio.isVolumeFixed())

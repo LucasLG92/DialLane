@@ -67,8 +67,6 @@
     <string name="ui_wifi_idle">Wi-Fi on, disconnected</string>
     <string name="ui_wifi_local">Wi-Fi connected to local network</string>
     <string name="ui_wifi_online">Wi-Fi connected to internet</string>
-    <string name="ui_volume">Volume</string>
-    <string name="ui_media_volume">Media volume</string>
     <string name="ui_presets">Saved stations</string>
     <string name="ui_save_presets">Save stations from the Radio screen.</string>
     <string name="ui_mute_fm">Mute FM</string>

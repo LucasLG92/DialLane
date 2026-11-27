@@ -1,36 +1,87 @@
 # DialLane
 
-[English](README.md) · [Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/latest)
+Lleva tus emisoras favoritas a la pantalla de inicio de la radio Android del coche. Toca una presintonía para escuchar la FM por antena, abre el navegador del móvil desde Conexión o busca una aplicación desde la misma barra lateral. El directorio y los logos van en el APK y funcionan sin Internet.
 
-DialLane es una pantalla de inicio sin conexión para radios Android de coche. Permite sintonizar la FM por antena, tener las emisoras favoritas a mano y abrir el receptor del teléfono que trae el coche. En **Ajustes → Sistema → Idioma de la aplicación** puedes elegir español, inglés, francés, alemán, italiano, portugués o el idioma de la radio. Para los idiomas del sistema que aún carecen de traducción se utiliza el inglés.
+**[Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/download/v14.5/DialLane-14.5.apk)** · [Notas de la versión](https://github.com/LucasLG92/DialLane/releases/tag/v14.5) · [English](README.md)
 
-![Inicio de DialLane en español](docs/home-es.png)
+## Inicio
 
-## Instalar en el coche
+La emisora, la frecuencia y tus presintonías quedan a la vista. Tres botones grandes permiten retroceder, silenciar o reanudar la FM, y avanzar a la siguiente emisora. El volumen se ajusta con los mandos de la radio.
 
-1. Descarga **DialLane-14.4.1.apk** de las versiones publicadas. Ábrelo con el gestor de archivos de la radio o instálalo desde el ordenador con `adb install -r DialLane-14.4.1.apk`. Si la unidad admite depuración inalámbrica, basta con conectar ambos a la misma red Wi-Fi local.
-2. Abre **DialLane** desde el inicio de fábrica. Con el coche aparcado, entra en **Radio**, sintoniza una emisora, prueba las flechas y toca la estrella para guardarla.
-3. En **Conexión**, vincula el receptor de CarPlay o Android Auto de la unidad. Desde **Ajustes → Audio** puedes vincular el ecualizador de fábrica.
-4. Cuando hayas comprobado el sonido, los mandos del volante y la cámara de marcha atrás, puedes elegir DialLane como pantalla de inicio predeterminada en Android. En ese mismo menú puedes volver al launcher de fábrica.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/home.png">
+  <img src="docs/home-es.png" alt="Inicio con los controles de FM y cuatro presintonías guardadas">
+</picture>
 
-## Qué hace la radio
+[Día](docs/home-es.png) · [Noche](docs/screenshots/es/night/home.png)
 
-La recepción depende del sintonizador del coche. Si admite búsqueda por antena, **Siguiente** avanza hasta una señal que el equipo considera suficiente. Si publica una lista de emisoras, la flecha sintoniza la siguiente disponible. Algunos fabricantes reservan el sintonizador a su aplicación. CarPlay, Android Auto y el DSP también utilizan aplicaciones compatibles instaladas en la unidad.
+## Radio
 
-En **Radio → Opciones de radio → Directorio de emisoras** puedes buscar entre 22.121 fichas por nombre o país. El APK incorpora 2.690 archivos de imagen que cubren 2.863 fichas. Las demás muestran sus iniciales. Si la emisora tiene un logo incluido, la FM lo muestra incluso cuando el sintonizador entrega una imagen genérica. Toca el icono de información junto al logo para ver el origen y la licencia. DialLane funciona sin permiso de Internet. [Cobertura por país](catalogo/coverage.tsv)
+Elige entre las emisoras que detecta tu sintonizador y toca la estrella para guardarlas. En equipos compatibles, las flechas buscan una señal con buena recepción o recorren la lista disponible. Si la emisora transmite la canción y el sintonizador la comunica, también aparece en pantalla.
 
-## Compilar y probar
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/radio.png">
+  <img src="docs/screenshots/es/day/radio.png" alt="Lista de emisoras FM con frecuencias y estrellas de favoritas">
+</picture>
 
-Necesitas Linux, Python 3, JDK 17, Android SDK Platform 35 y Build-Tools 35.0.1. Define `JAVA_HOME` y `ANDROID_SDK_ROOT` y ejecuta lo siguiente en la carpeta del proyecto.
+[Día](docs/screenshots/es/day/radio.png) · [Noche](docs/screenshots/es/night/radio.png)
+
+El directorio sin conexión reúne 22.121 fichas que puedes buscar por nombre o país. Hay logos incluidos para 2.863 fichas, con su origen y licencia. [Cobertura por país](catalogo/coverage.tsv)
+
+## Conexión
+
+Ten CarPlay y Android Auto a mano. Vincula cada acceso al receptor que ya lleva tu radio, como ZLink, y ábrelo desde la barra lateral para seguir la ruta con el navegador del móvil.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/connection.png">
+  <img src="docs/screenshots/es/day/connection.png" alt="Accesos a los receptores de CarPlay y Android Auto">
+</picture>
+
+[Día](docs/screenshots/es/day/connection.png) · [Noche](docs/screenshots/es/night/connection.png)
+
+## Aplicaciones
+
+Busca por nombre y toca una aplicación para abrirla. Una pulsación larga te permite ocultar las que apenas usas. Puedes recuperarlas desde Ajustes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/apps.png">
+  <img src="docs/screenshots/es/day/apps.png" alt="Aplicaciones instaladas con buscador">
+</picture>
+
+[Día](docs/screenshots/es/day/apps.png) · [Noche](docs/screenshots/es/night/apps.png)
+
+## Ajustes
+
+Elige el tema claro para el día, oscuro u OLED para la noche, o programa a qué hora cambia la pantalla. También puedes ajustar el tamaño del texto y el color de los controles.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/settings.png">
+  <img src="docs/screenshots/es/day/settings.png" alt="Ajustes de apariencia con cuatro vistas previas de tema">
+</picture>
+
+[Día](docs/screenshots/es/day/settings.png) · [Noche](docs/screenshots/es/night/settings.png)
+
+## Instala DialLane en el coche
+
+1. Descarga el APK firmado y ábrelo con el gestor de archivos de la radio. Desde un ordenador también puedes instalarlo con `adb install -r DialLane-14.5.apk`.
+2. Con el coche aparcado, abre DialLane desde tu pantalla de inicio habitual. Prueba la FM y una presintonía. En **Conexión**, elige el receptor de CarPlay o Android Auto. En **Ajustes → Audio**, puedes vincular el ecualizador de fábrica.
+3. Cuando hayas comprobado el sonido, los mandos del volante y la cámara de marcha atrás, elige DialLane como aplicación de inicio predeterminada en los ajustes de Android.
+
+Requiere Android 6.0 o posterior. La FM integrada depende del sintonizador de fábrica. Si el fabricante reserva el acceso al sintonizador, DialLane puede abrir su aplicación de radio. La proyección del móvil requiere un receptor compatible instalado en el equipo. Las capturas muestran el APK publicado en un emulador Android con emisiones de FM de prueba. La prueba física con la JIUYIN está pendiente.
+
+En **Ajustes → Sistema → Idioma de la aplicación** puedes elegir español, inglés, francés, alemán, italiano o portugués, o usar el idioma del equipo.
+
+<details>
+<summary>Compilación, pruebas y contribuciones</summary>
+
+Para compilar en Linux necesitas Python 3, JDK 17, Android SDK Platform 35 y Build-Tools 35.0.1. Define `JAVA_HOME` y `ANDROID_SDK_ROOT`.
 
 ```sh
 ./build.sh
 python3 tests/verify_offline.py build/diallane.apk
 ```
 
-El script crea una clave de desarrollo privada en `build/` para tus compilaciones. Android exige conservar la firma para actualizar una instalación. Usa el APK publicado si quieres recibir las actualizaciones del proyecto.
-
-Para ejecutar las pruebas de radio y de interfaz utiliza un emulador limpio con Android 13 o posterior. Sustituye la serie por la que muestre `adb devices`.
+Ejecuta las pruebas de FM e interfaz en un emulador limpio con Android 13 o posterior. Sustituye la serie del ejemplo por la de `adb devices`. Las compilaciones locales usan una clave de desarrollo en `build/`. Instala el APK publicado para recibir actualizaciones firmadas por el proyecto.
 
 ```sh
 ./tests/build.sh
@@ -39,10 +90,8 @@ adb -s emulator-5554 install build/diallane.apk
 python3 tests/smoke.py emulator-5554
 ```
 
-## Compatibilidad e idiomas
+Para compartir la compatibilidad de tu radio, indica el modelo, las versiones de Android y MCU y la aplicación de FM de fábrica. Para añadir un idioma, traduce los recursos en `src/main/res/values-xx/`, conserva los argumentos de formato y registra el idioma en `AppLanguage.java` y `res/xml/locales_config.xml`. [Guía de la JIUYIN](tools/Preparar-la-JIUYIN.md)
 
-Requiere Android 6.0 o posterior. Las pruebas de desarrollo usan sintonizadores simulados. La recepción de la JIUYIN, la reconexión de ZLink y los mandos del volante están pendientes de prueba en el coche. Para compartir compatibilidad, indica modelo, versión de Android, MCU y aplicación de radio de fábrica. [Preparar la JIUYIN y sacar el inventario](tools/Preparar-la-JIUYIN.md)
+</details>
 
-En Android 13 o posterior puedes elegir el idioma de DialLane desde los ajustes de idioma de aplicaciones. Para añadir una traducción, copia las cadenas y listas de `src/main/res/values/` a `values-xx/`, conserva los argumentos de formato añade el nombre y la etiqueta en AppLanguage.java y declara el idioma en `res/xml/locales_config.xml`.
-
-El código de DialLane se publica bajo [Apache 2.0](LICENSE). Los créditos del directorio y de las imágenes figuran en las [notas del catálogo](catalogo/README.md).
+[Licencia del código · Apache 2.0](LICENSE) · [Créditos de emisoras e imágenes](catalogo/README.md)

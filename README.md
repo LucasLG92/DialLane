@@ -1,36 +1,87 @@
 # DialLane
 
-[Español](README.es.md) · [Download the Android APK](https://github.com/LucasLG92/DialLane/releases/latest)
+Bring your favorite FM stations to the home screen of your Android head unit. Tap a preset to tune in, switch to your phone receiver for navigation, or open a car app from the same sidebar. The FM directory and station logos travel with you, even when the car is offline.
 
-DialLane is an offline home screen for Android car head units. Tune FM through the car antenna, keep your favorite stations on the dashboard and open the phone projection receiver already installed in your car. Choose English, Spanish, French, German, Italian or Portuguese in **Settings → System → App language**, or follow the language of the head unit. English is the fallback for other system languages.
+**[Download the Android APK](https://github.com/LucasLG92/DialLane/releases/download/v14.5/DialLane-14.5.apk)** · [Release notes](https://github.com/LucasLG92/DialLane/releases/tag/v14.5) · [Español](README.es.md)
 
-![DialLane home screen in English](docs/home-en.png)
+## Home
 
-## Install in your car
+The current station, frequency and saved presets sit side by side. Three large controls let you move to the previous station, silence or resume FM, and move to the next. Adjust the volume with the controls on your head unit.
 
-1. Download **DialLane-14.4.1.apk** from Releases. Open it with the head unit’s file manager, or install it from a computer with `adb install -r DialLane-14.4.1.apk`. On units with Wireless debugging, ADB works over the same local Wi-Fi network.
-2. Launch **DialLane** from the existing home screen. Park the car and open **Radio**. Try tuning, switching stations and saving a favorite with the star.
-3. Open **Connection** to link the manufacturer’s CarPlay or Android Auto receiver. You can link the factory equalizer from **Settings → Audio**.
-4. Once you have checked sound, steering-wheel controls and the reversing camera, select DialLane as the default home app in Android settings. You can choose the factory launcher again from the same menu.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/home.png">
+  <img src="docs/home-en.png" alt="Home with FM playback controls and four saved presets">
+</picture>
 
-## How FM works
+[Day](docs/home-en.png) · [Night](docs/screenshots/en/night/home.png)
 
-DialLane asks the factory tuner to handle reception. With a supported hardware seek command, **Next** searches ahead for a signal the tuner accepts. With a published station list, **Next** selects the next tunable entry. A private vendor tuner may require opening the factory radio app. CarPlay, Android Auto and DSP functions use compatible apps installed on the unit.
+## Radio
 
-Open **Radio → Radio options → Station directory** to search 22,121 entries by name or country. The APK contains 2,690 shared and station-specific logos covering 2,863 entries. The remaining entries use initials. For recognized stations with packaged artwork, FM displays the station logo even when the receiver supplies a generic image. Tap the information icon beside an image for its source and license. DialLane works without the Android internet permission. [Coverage by country](catalogo/coverage.tsv)
+See what your tuner can receive and tap the star to save a station. On compatible tuners, the arrows seek a usable signal or move through the available station list. When the broadcaster and tuner provide track information, the player shows it alongside the station name.
 
-## Build and test
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/radio.png">
+  <img src="docs/screenshots/en/day/radio.png" alt="FM station list, frequencies and favorite stars">
+</picture>
 
-Use Linux, Python 3, JDK 17, Android SDK Platform 35 and Build-Tools 35.0.1. Set `JAVA_HOME` and `ANDROID_SDK_ROOT`, then run the following from this repository.
+[Day](docs/screenshots/en/day/radio.png) · [Night](docs/screenshots/en/night/radio.png)
+
+The offline station directory covers 22,121 entries. Search by name or country. There are bundled logos for 2,863 entries, and each image has its own source and license. [Coverage by country](catalogo/coverage.tsv)
+
+## Connection
+
+Keep CarPlay and Android Auto within reach. Link each shortcut to the receiver app installed on your head unit, such as ZLink, then open it straight from the sidebar to use navigation from your phone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/connection.png">
+  <img src="docs/screenshots/en/day/connection.png" alt="CarPlay and Android Auto receiver shortcuts">
+</picture>
+
+[Day](docs/screenshots/en/day/connection.png) · [Night](docs/screenshots/en/night/connection.png)
+
+## Apps
+
+Find an installed app by name and tap to open it. Press and hold an app to hide it from the drawer. You can bring hidden apps back in Settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/apps.png">
+  <img src="docs/screenshots/en/day/apps.png" alt="Installed app grid with a search field">
+</picture>
+
+[Day](docs/screenshots/en/day/apps.png) · [Night](docs/screenshots/en/night/apps.png)
+
+## Settings
+
+Choose a light dashboard for daylight, Dark or OLED for night driving, or set the hours for an automatic change. Adjust the text size and accent color to suit your display.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/settings.png">
+  <img src="docs/screenshots/en/day/settings.png" alt="Appearance settings with four theme previews">
+</picture>
+
+[Day](docs/screenshots/en/day/settings.png) · [Night](docs/screenshots/en/night/settings.png)
+
+## Install on your head unit
+
+1. Download the signed APK and open it with the head unit’s file manager. From a computer, you can also install it with `adb install -r DialLane-14.5.apk`.
+2. With the car parked, open DialLane from your current launcher. Try the radio and a saved preset. In **Connection**, select your CarPlay or Android Auto receiver. In **Settings → Audio**, you can link the factory equalizer.
+3. When the sound, steering-wheel buttons and reversing camera work as expected, choose DialLane as the default Home app in Android Settings.
+
+Android 6.0 or later. Integrated FM requires a compatible factory tuner. On head units with a private tuner interface, DialLane can open the factory radio app. Phone projection requires a compatible receiver already installed on the unit. The gallery shows the released APK on an Android emulator with sample FM broadcasts. Physical testing on the JIUYIN unit is pending.
+
+Choose English, Spanish, French, German, Italian or Portuguese in **Settings → System → App language**, or follow the system language.
+
+<details>
+<summary>Build, test and contribute</summary>
+
+Build on Linux with Python 3, JDK 17, Android SDK Platform 35 and Build-Tools 35.0.1. Set `JAVA_HOME` and `ANDROID_SDK_ROOT`.
 
 ```sh
 ./build.sh
 python3 tests/verify_offline.py build/diallane.apk
 ```
 
-The script creates a private development key under `build/` for your local builds. Android requires the same signing key for updates. Install the published APK to receive updates from this project.
-
-For the FM contract and UI tests, use a clean Android 13+ emulator. Replace the serial with the one reported by `adb devices`.
+Run the FM and interface tests on a clean Android 13+ emulator. Replace the serial below with the value from `adb devices`. Local builds use a development key in `build/`. Install the published APK for updates signed by the project.
 
 ```sh
 ./tests/build.sh
@@ -39,10 +90,8 @@ adb -s emulator-5554 install build/diallane.apk
 python3 tests/smoke.py emulator-5554
 ```
 
-## Compatibility and translations
+For a compatibility report, include your unit model, Android version, MCU version and factory radio app. To contribute a translation, add the translated resources under `src/main/res/values-xx/`, preserve the format arguments and register the language in `AppLanguage.java` and `res/xml/locales_config.xml`.
 
-Requires Android 6.0 or later. Development tests use simulated FM providers. Reception, ZLink reconnection and steering-wheel behavior on a JIUYIN unit still need a physical test. For a compatibility report, include the unit model, Android and MCU versions and the name of the factory radio app.
+</details>
 
-To add a language, translate the XML strings and arrays under `src/main/res/values/` into a sibling `values-xx/` directory, preserve format arguments add its name and tag in AppLanguage.java, and add the locale to `res/xml/locales_config.xml`. On Android 13+ you can select a language specifically for DialLane in Android’s app language settings.
-
-DialLane is licensed under [Apache 2.0](LICENSE). See the [catalog and artwork notes](catalogo/README.md) for third-party credits.
+[Code license · Apache 2.0](LICENSE) · [Station and artwork credits](catalogo/README.md)

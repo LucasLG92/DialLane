@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">Disattiva l’audio FM</string>
     <string name="main_unmute_fm">Riattiva l’audio FM</string>
-    <string name="main_volume">Volume</string>
-    <string name="main_hardware_volume">Usa i comandi dell’autoradio per regolare il volume</string>
     <string name="main_band">Banda</string>
     <string name="main_missing_frequency">Il sintonizzatore non indica una frequenza per questa stazione. Se la ricevi in FM nella tua zona, puoi salvarne la frequenza locale.</string>
     <string name="main_save_frequency">Salva frequenza</string>

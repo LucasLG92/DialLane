@@ -145,6 +145,7 @@ final class RadioPanel extends LinearLayout {
         if(screenWidth<650){
             HorizontalScrollView actions=new HorizontalScrollView(host);
             actions.setHorizontalScrollBarEnabled(false);
+            actions.setFillViewport(true);
             actions.addView(controls);
             hero.addView(actions,d.row(5));
         }else strip.addView(controls);

@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">Silenciar a rádio FM</string>
     <string name="main_unmute_fm">Ativar o som da rádio FM</string>
-    <string name="main_volume">Volume</string>
-    <string name="main_hardware_volume">Use os comandos do autorrádio para ajustar o volume</string>
     <string name="main_band">Banda</string>
     <string name="main_missing_frequency">O sintonizador não indica a frequência desta estação. Se a receber em FM na sua zona, pode guardar a frequência local.</string>
     <string name="main_save_frequency">Guardar frequência</string>

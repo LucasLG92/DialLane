@@ -43,6 +43,13 @@ def tap(label):
     shell("input", "tap", str((l+r)//2), str((t+b)//2))
     time.sleep(.35)
 
+def check_transport():
+    nodes = tree()
+    labels = {n.get("content-desc") for n in nodes}
+    assert {"Emisora anterior", "Silenciar FM", "Emisora siguiente"} <= labels
+    assert not {"Volumen", "Volumen multimedia"} & labels
+    assert all(n.get("class") != "android.widget.SeekBar" for n in nodes)
+
 for app in ("inspector", "fm", "uno"):
     adb("install", "-r", str(root / "build" / "tests" / f"{app}.apk"))
 # This fixture asserts Spanish text. Run it with an explicit app locale on API 33+.
@@ -73,6 +80,7 @@ def choose_country(current, target):
 
 
 choose_country("Todos los países", "España")
+check_transport()
 tap("Guardar LOS40")
 tap("Favoritas")
 locate("Quitar de favoritas LOS40")
@@ -100,21 +108,8 @@ shell("am", "startservice", "-n", "es.sintonia.pruebamedia.uno/es.sintonia.check
 locate("Prueba")
 tap("LOS40, 96,0 FM")
 locate("Blinding Lights")
-# A volume change from another Android application must reach an idle FM screen.
-def external_volume(level):
-    shell("am", "instrument", "-w", "-e", "volume", str(level), "es.sintonia.qa/.Tree")
-    for _ in range(12):
-        if float(locate("Volumen multimedia").get("range-current")) == level:
-            return
-        time.sleep(.2)
-    raise AssertionError(f"Inicio no ha reflejado el volumen {level}")
-
-initial = int(float(locate("Volumen multimedia").get("range-current")))
-try:
-    external_volume(2 if initial != 2 else 3)
-finally:
-    external_volume(initial)
-print("FM integrada, identificación PI española, favoritos, volumen y cambio de fuente verificados.")
+check_transport()
+print("FM, favoritos, cambio de fuente y controles de Inicio y Radio verificados.")
 
 # The same PI must not borrow another country's identity when only a frequency is reported.
 tap("Radio")

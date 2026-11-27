@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">Mute FM</string>
     <string name="main_unmute_fm">Unmute FM</string>
-    <string name="main_volume">Volume</string>
-    <string name="main_hardware_volume">Use the controls on the head unit to adjust the volume</string>
     <string name="main_band">Band</string>
     <string name="main_missing_frequency">The tuner has no frequency for this station. If it broadcasts on FM in your area, you can save its local frequency.</string>
     <string name="main_save_frequency">Save frequency</string>

@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">UKW stummschalten</string>
     <string name="main_unmute_fm">UKW-Ton einschalten</string>
-    <string name="main_volume">Lautstärke</string>
-    <string name="main_hardware_volume">Stellen Sie die Lautstärke mit den Bedienelementen des Autoradios ein</string>
     <string name="main_band">Frequenzband</string>
     <string name="main_missing_frequency">Der Tuner meldet für diesen Sender keine Frequenz. Wenn Sie ihn in Ihrer Region über UKW empfangen, können Sie seine lokale Frequenz speichern.</string>
     <string name="main_save_frequency">Frequenz speichern</string>

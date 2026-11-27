@@ -53,8 +53,6 @@
     <string name="main_frequency_mhz">%1$s MHz</string>
     <string name="main_mute_fm">Couper le son FM</string>
     <string name="main_unmute_fm">Rétablir le son FM</string>
-    <string name="main_volume">Volume</string>
-    <string name="main_hardware_volume">Réglez le volume avec les commandes de l’autoradio</string>
     <string name="main_band">Bande</string>
     <string name="main_missing_frequency">Le tuner n’indique aucune fréquence pour cette station. Si vous la recevez en FM dans votre région, vous pouvez enregistrer sa fréquence locale.</string>
     <string name="main_save_frequency">Enregistrer la fréquence</string>

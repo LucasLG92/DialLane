@@ -67,8 +67,6 @@
     <string name="ui_wifi_idle">Wi-Fi ativado, sem ligação</string>
     <string name="ui_wifi_local">Wi-Fi ligado à rede local</string>
     <string name="ui_wifi_online">Wi-Fi ligado à Internet</string>
-    <string name="ui_volume">Volume</string>
-    <string name="ui_media_volume">Volume multimédia</string>
     <string name="ui_presets">Estações guardadas</string>
     <string name="ui_save_presets">Guarde estações no ecrã Rádio.</string>
     <string name="ui_mute_fm">Silenciar a rádio FM</string>

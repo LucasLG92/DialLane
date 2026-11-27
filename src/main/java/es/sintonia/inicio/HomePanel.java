@@ -1,15 +1,8 @@
 package es.sintonia.inicio;
 
-import android.content.*;
 import android.content.res.ColorStateList;
-import android.database.ContentObserver;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.provider.Settings;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.drawable.*;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -26,42 +19,13 @@ final class HomePanel extends LinearLayout {
     private LinearLayout timing, details, transport;
     private ImageView artwork;
     private ProgressBar progress;
-    private SeekBar volume;
-    private boolean tracking, compact;
+    private boolean compact;
     private int panelW, panelH, playerW, artworkSide, keyHeight;
     private ListView memories;
     private BaseAdapter presets;
     private FrameLayout prevKey, centerKey, nextKey;
     private int centerIcon;
     private final Runnable layoutWork=this::layoutParts;
-    private boolean observingVolume;
-    private final Runnable volumeChange = this::syncVolume;
-    private void queueVolumeChange() {
-        if (!observingVolume) return;
-        removeCallbacks(volumeChange);
-        post(volumeChange);
-    }
-    private final ContentObserver volumeSettings = new ContentObserver(new Handler(Looper.getMainLooper())) {
-        @Override public void onChange(boolean selfChange) { queueVolumeChange(); }
-        @Override public void onChange(boolean selfChange, android.net.Uri uri) {
-            String key = uri == null ? null : uri.getLastPathSegment();
-            if (key == null || "system".equals(key) || key.startsWith("volume")) queueVolumeChange();
-        }
-    };
-    private final BroadcastReceiver volumeReceiver = new BroadcastReceiver() {
-        @Override public void onReceive(Context context, Intent intent) { queueVolumeChange(); }
-    };
-    private void watchVolume() {
-        if (observingVolume || !host.visible || !isAttachedToWindow()) return;
-        // Some head units publish the AOSP volume notification before persisting the setting.
-        IntentFilter changes = new IntentFilter("android.media.VOLUME_CHANGED_ACTION");
-        changes.addAction("android.media.STREAM_DEVICES_CHANGED_ACTION");
-        if (Build.VERSION.SDK_INT >= 33) host.registerReceiver(volumeReceiver, changes, Context.RECEIVER_NOT_EXPORTED);
-        else host.registerReceiver(volumeReceiver, changes);
-        host.getContentResolver().registerContentObserver(Settings.System.CONTENT_URI, true, volumeSettings);
-        observingVolume = true;
-        syncVolume();
-    }
     private final Runnable tick = new Runnable() {
         public void run() {
             if (!isAttachedToWindow() || !host.visible || now == null || timing.getVisibility() != VISIBLE) return;
@@ -75,14 +39,7 @@ final class HomePanel extends LinearLayout {
     };
 
     HomePanel(MainActivity host,Design design){super(host);this.host=host;d=design;}
-    void suspend(){
-        removeCallbacks(tick);
-        removeCallbacks(volumeChange);
-        if (!observingVolume) return;
-        observingVolume = false;
-        host.unregisterReceiver(volumeReceiver);
-        host.getContentResolver().unregisterContentObserver(volumeSettings);
-    }
+    void suspend(){removeCallbacks(tick);}
     void update(Cockpit.Now snapshot){
         now=snapshot;
         if(artwork!=null)bind();
@@ -92,7 +49,7 @@ final class HomePanel extends LinearLayout {
         if(w>0 && h>0){removeCallbacks(layoutWork);post(layoutWork);}
     }
     @Override protected void onDetachedFromWindow(){
-        suspend();removeCallbacks(layoutWork);tracking=false;super.onDetachedFromWindow();
+        suspend();removeCallbacks(layoutWork);super.onDetachedFromWindow();
     }
     private int unit(int pixels){return Math.round(pixels/getResources().getDisplayMetrics().density);}
     private int clamp(int x,int low,int high){return Math.max(low,Math.min(high,x));}
@@ -100,7 +57,7 @@ final class HomePanel extends LinearLayout {
     private void layoutParts(){
         panelW=unit(getWidth());panelH=unit(getHeight());
         if(panelW<=0||panelH<=0 || !isAttachedToWindow())return;
-        removeCallbacks(tick);removeAllViews();tracking=false;
+        removeCallbacks(tick);removeAllViews();
         boolean stacked=panelW<475 && panelH>panelW;
         compact=panelW<625 || panelH<385;
         int bankW=clamp(Math.round(panelW*.386f),compact?165:212,435);
@@ -110,9 +67,10 @@ final class HomePanel extends LinearLayout {
         LinearLayout player=d.box(true);
         addView(player,stacked?new LayoutParams(-1,d.dp(playerH)):new LayoutParams(0,-1,1));
         int gutter=clamp(Math.round(playerW*.05f),8,28);
-        player.setPadding(d.dp(gutter),0,d.dp(gutter),0);
+        int verticalInset=clamp(playerH/12,8,48);
+        player.setPadding(d.dp(gutter),d.dp(verticalInset),d.dp(gutter),d.dp(verticalInset));
         artworkSide=clamp(Math.min(Math.round(playerW*.375f),Math.round(playerH*.375f)),55,265);
-        LinearLayout middle=d.box(false);middle.setGravity(Gravity.CENTER_VERTICAL);middle.setPadding(0,d.dp(clamp(playerH/22,4,27)),0,0);
+        LinearLayout middle=d.box(false);middle.setGravity(Gravity.CENTER_VERTICAL);
         player.addView(middle,new LayoutParams(-1,0,1));
         artwork=new ImageView(host);artwork.setBackground(d.shape(d.raised,0,14));artwork.setClipToOutline(true);
         artwork.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -135,31 +93,8 @@ final class HomePanel extends LinearLayout {
         timing.addView(elapsed);LayoutParams pp=new LayoutParams(0,d.dp(5),1);pp.setMargins(d.dp(5),0,d.dp(5),0);
         timing.addView(progress,pp);timing.addView(duration);
         transport=d.box(false);transport.setGravity(Gravity.CENTER);
-        keyHeight=clamp(Math.round(playerH*.20f),60,116);
+        keyHeight=clamp(Math.round(playerH*.18f),48,100);
         player.addView(transport,new LayoutParams(-1,d.dp(keyHeight)));
-        LinearLayout volumeRow=d.box(false);volumeRow.setGravity(Gravity.CENTER_VERTICAL);
-        int sidePad=clamp(playerW/18,8,32);
-        volumeRow.setPadding(d.dp(sidePad),0,d.dp(sidePad),0);
-        player.addView(volumeRow,new LayoutParams(-1,d.dp(clamp(Math.round(playerH*.17f),48,104))));
-        FrameLayout speaker=new FrameLayout(host);
-        speaker.addView(d.icon(R.drawable.ic_volume,d.primary),new FrameLayout.LayoutParams(d.dp(compact?24:35),d.dp(compact?24:35),Gravity.CENTER));
-        d.touch(speaker,Color.TRANSPARENT,0,8,host::volume);speaker.setContentDescription(host.getString(R.string.ui_volume));
-        volumeRow.addView(speaker,box(48,48));
-        volume=new SeekBar(host);volume.setContentDescription(host.getString(R.string.ui_media_volume));volume.setSplitTrack(false);
-        volumeRow.addView(volume,new LayoutParams(0,d.dp(48),1));
-        GradientDrawable track=d.shape(d.border,0,6),fill=d.shape(d.accent,0,6);
-        ClipDrawable clip=new ClipDrawable(fill,Gravity.LEFT,ClipDrawable.HORIZONTAL);
-        LayerDrawable layers=new LayerDrawable(new Drawable[]{track,clip});
-        layers.setId(0,android.R.id.background);layers.setId(1,android.R.id.progress);
-        for(int i=0;i<2;i++){layers.setLayerHeight(i,d.dp(compact?6:9));layers.setLayerGravity(i,Gravity.FILL_HORIZONTAL|Gravity.CENTER_VERTICAL);}
-        volume.setProgressDrawable(layers);
-        volume.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
-            public void onStartTrackingTouch(SeekBar bar){tracking=true;}
-            public void onStopTrackingTouch(SeekBar bar){tracking=false;syncVolume();}
-            public void onProgressChanged(SeekBar bar,int value,boolean fromUser){
-                if(fromUser)host.setVolumeLevel(host.volumeMin()+value);
-            }
-        });
         addView(d.line(d.border),stacked?new LayoutParams(-1,d.dp(1)):new LayoutParams(d.dp(1),-1));
         LinearLayout bank=d.box(true);
         int inset=clamp(bankW/28,7,14);bank.setPadding(d.dp(inset),d.dp(stacked?5:clamp(panelH/16,10,35)),d.dp(inset),0);
@@ -184,7 +119,6 @@ final class HomePanel extends LinearLayout {
         };
         memories.setAdapter(presets);memories.setOnItemClickListener((parent,v,i,id)->host.tune(host.favs.list.get(i)));
         centerIcon=0;prevKey=null;
-        if (observingVolume) syncVolume();
         if(now!=null)bind();
     }
     private final class Preset extends LinearLayout {
@@ -243,26 +177,12 @@ final class HomePanel extends LinearLayout {
         timing.setVisibility(!now.fm && now.duration>0 && now.position>=0?VISIBLE:GONE);
         duration.setText(Cockpit.time(now.duration));progress.setProgressTintList(ColorStateList.valueOf(d.accent));
         bindKeys();
-        volume.setProgressTintList(ColorStateList.valueOf(d.accent));
-        if(!Integer.valueOf(d.accent).equals(volume.getTag())){
-            GradientDrawable thumb=d.shape(d.light?Color.WHITE:d.primary,d.accent,20);
-            int diameter=d.dp(compact?20:26);thumb.setSize(diameter,diameter);thumb.setStroke(d.dp(2.5f),d.accent);
-            volume.setThumbTintList(null);volume.setThumb(thumb);volume.setTag(d.accent);
-        }
-        volume.setProgressBackgroundTintList(ColorStateList.valueOf(d.border));
         presets.notifyDataSetChanged();
-        watchVolume();
         removeCallbacks(tick);
         if (timing.getVisibility()==VISIBLE) tick.run();
     }
-    private void syncVolume(){
-        if(tracking || volume==null)return;
-        int min=host.volumeMin(), max=host.volumeMax();
-        volume.setEnabled(host.adjustableVolume(min,max));
-        volume.setMax(Math.max(0,max-min));volume.setProgress(Math.max(0,host.volumeLevel()-min));
-    }
     private void bindKeys(){
-        int icon=now.fm?(now.playing?R.drawable.ic_mute:R.drawable.ic_volume):(now.playing?R.drawable.icon_pause:R.drawable.icon_play);
+        int icon=now.playing?R.drawable.icon_pause:R.drawable.icon_play;
         String toggle=now.fm?(now.playing?host.getString(R.string.ui_mute_fm):host.getString(R.string.ui_unmute_fm)):(now.playing?host.getString(R.string.ui_pause_media):host.getString(R.string.ui_play_media));
         if(prevKey!=null && centerIcon==icon && prevKey.isEnabled()==now.previous && centerKey.isEnabled()==now.toggle
                 && nextKey.isEnabled()==now.next && centerKey.getTag().equals(d.accent) && toggle.contentEquals(centerKey.getContentDescription()))return;
