@@ -108,6 +108,7 @@ final class Options {
                 break;
             case SYSTEM:
                 section(a.getString(R.string.opt_device));
+                language();
                 entry(a.getString(R.string.opt_diagnostics),null,R.drawable.icon_settings,a::diagnostics);
                 entry(a.getString(R.string.opt_android_settings),()->a.setting(Settings.ACTION_SETTINGS));
                 section(a.getString(R.string.opt_reset_heading));
@@ -252,6 +253,14 @@ final class Options {
         line.addView(d.icon(R.drawable.icon_chevron,d.secondary),new LinearLayout.LayoutParams(d.dp(16),d.dp(16)));
         d.touch(line,0,0,0,action);
         line.setContentDescription(value==null?label:a.getString(R.string.opt_label_value,label,value));row(line);
+    }
+    private void language(){
+        String label=a.getString(R.string.opt_language);
+        String[] names=AppLanguage.choices(a);
+        int selected=AppLanguage.selected(a);
+        entry(label,names[selected],0,()->a.dialog().setTitle(label).setSingleChoiceItems(names,selected,(dialog,i)->{
+            dialog.dismiss();AppLanguage.choose(a,i);
+        }).setNegativeButton(R.string.cancel,null).show());
     }
     private void connectionPreference(){
         String label=a.getString(R.string.opt_connection_choice);

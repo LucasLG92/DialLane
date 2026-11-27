@@ -9,3 +9,11 @@ See catalogo/README.md for sources and changes.
 Some navigation icons are adapted from Google Material Icons
 (https://github.com/google/material-design-icons), Apache License 2.0.
 The station monograms and the test station image are original to this project.
+
+International station names and aliases are derived from Wikidata (CC0).
+Bundled broadcaster artwork is individually credited in src/main/assets/artwork.tsv.
+Tiles have been resized, cropped and padded. Each image retains its recorded
+source license or public-domain designation. Station trademarks remain with
+their respective owners.
+
+UK RDS assignments contain public sector information from Ofcom licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

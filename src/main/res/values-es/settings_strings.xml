@@ -10,6 +10,8 @@
     <string name="opt_link_apps">Vincular aplicaciones</string>
     <string name="opt_restore_apps">Restaurar aplicaciones ocultas</string>
     <string name="opt_default_home">Pantalla de inicio predeterminada</string>
+    <string name="opt_language">Idioma de la aplicación</string>
+    <string name="opt_system_language">Idioma del sistema</string>
     <string name="opt_device">Dispositivo</string>
     <string name="opt_diagnostics">Información y diagnóstico</string>
     <string name="opt_android_settings">Ajustes de Android</string>

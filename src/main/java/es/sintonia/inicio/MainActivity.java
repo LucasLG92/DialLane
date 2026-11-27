@@ -75,7 +75,7 @@ public final class MainActivity extends Activity {
     RadioSession radio;
     Sessions sessions;
     Artwork art;
-    SpanishStations names = SpanishStations.EMPTY;
+    StationDirectory names = StationDirectory.EMPTY;
     StationPicker picker;
     AppGrid grid;
     DeviceState device;
@@ -97,8 +97,17 @@ public final class MainActivity extends Activity {
     private final Runnable timeout=()->{pending=null;message(getString(R.string.tune_timeout));};
     private final java.util.HashMap<String,String> labels=new java.util.HashMap<>();
 
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        AppLanguage.configure(this, base);
+    }
+
     @Override protected void onCreate(Bundle state){
-        super.onCreate(state);shortcuts=getSharedPreferences("atajos",MODE_PRIVATE);
+        super.onCreate(state);
+        // Legacy Android applies the app locale only to this activity's resources.
+        // Use it for Java formatters, including station frequencies and list sorting.
+        if(Build.VERSION.SDK_INT<33)Locale.setDefault(getResources().getConfiguration().locale);
+        shortcuts=getSharedPreferences("atajos",MODE_PRIVATE);
         if(shortcuts.contains("lastWeb") || "radio-web".equals(shortcuts.getString("lastSource",""))){
             SharedPreferences.Editor editor=shortcuts.edit().remove("lastWeb");
             if("radio-web".equals(shortcuts.getString("lastSource","")))editor.remove("lastSource");
@@ -119,6 +128,7 @@ public final class MainActivity extends Activity {
         ui.build();
         art.loadCatalogue(stations -> {
             names = stations;
+            names.selectCountry(this, shortcuts.getString("stationCountry", ""));
             picker.catalogueReady();
             queueRefresh();
         });
@@ -233,9 +243,18 @@ public final class MainActivity extends Activity {
     }
     Bitmap stationLogo(Station st){
         if(st==null)return null;
-        Bitmap image=st.matches(radio.current())?art.metadata(radio.metadata()):null;
-        if(image==null)image=art.station(st);
-        return image!=null?image:art.logo(names.identify(st));
+        return fmArtwork(st, names.identify(st), st.matches(radio.current()) ? radio.metadata() : null);
+    }
+
+    private Bitmap fmArtwork(Station station, StationDirectory.Entry identity, MediaMetadata live) {
+        // A receiver may send a generic radio icon or the current track's cover.
+        if (identity != null && !identity.bundledArt.isEmpty()) {
+            Bitmap logo = art.logo(identity);
+            if (logo != null) return logo;
+        }
+        Bitmap image = art.metadata(live);
+        if (image == null && station != null) image = art.station(station);
+        return image != null ? image : art.logo(identity);
     }
     Cockpit.Now now(){
         Cockpit.Now n=new Cockpit.Now();
@@ -265,11 +284,9 @@ public final class MainActivity extends Activity {
             n.toggle=(flags&((n.playing?PlaybackState.ACTION_PAUSE:PlaybackState.ACTION_PLAY)|PlaybackState.ACTION_PLAY_PAUSE))!=0;
             if(p!=null && m!=null){n.position=p.getPosition();n.updated=p.getLastPositionUpdateTime();n.speed=p.getPlaybackSpeed();n.duration=m.getLong(MediaMetadata.METADATA_KEY_DURATION);}
         }
-        SpanishStations.Entry identity=n.fm?(n.station==null?names.byName(n.title):names.identify(n.station)):null;
+        StationDirectory.Entry identity=n.fm?(n.station==null?names.byName(n.title):names.identify(n.station)):null;
         if(identity!=null)n.title=identity.name;
-        n.cover=art.metadata(m);
-        if(n.cover==null && n.station!=null)n.cover=art.station(n.station);
-        if(n.cover==null)n.cover=art.logo(identity);
+        n.cover=n.fm ? fmArtwork(n.station, identity, m) : art.metadata(m);
         return n;
     }
     private String packageLabel(String pkg){
@@ -393,7 +410,13 @@ public final class MainActivity extends Activity {
         int k=current.kilohertz+delta;
         if(Station.isFm(k) && radio.supports(PlaybackState.ACTION_PLAY_FROM_URI))tune(Station.manual("",k));
     }
-    void chooseStation(SpanishStations.Entry entry){
+    void stationCountry(String country) {
+        names.selectCountry(this, country);
+        shortcuts.edit().putString("stationCountry", names.country()).apply();
+        queueRefresh();
+    }
+
+    void chooseStation(StationDirectory.Entry entry){
         if(restricted())return;
         List<Station> available=new ArrayList<>(radio.stations());
         if(radio.current()!=null)available.add(radio.current());
@@ -523,7 +546,7 @@ public final class MainActivity extends Activity {
         dialog().setTitle(title).setMessage(device+"\n\n"+tuner+"\n"+services).setPositiveButton(R.string.close,null).show();
     }
     void reset(){dialog().setTitle(R.string.main_reset_title).setMessage(R.string.main_reset_details)
-        .setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.main_reset,(q,i)->{for(Station s:favs.list)art.forget(s);shortcuts.edit().clear().commit();recreate();}).show();}
+        .setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.main_reset,(q,i)->{for(Station s:favs.list)art.forget(s);shortcuts.edit().clear().commit();AppLanguage.reset(this);}).show();}
     private void refreshBinding(Shortcut s){
         if(s==Shortcut.RADIO){cancelTune();ComponentName c=binding(s);sessions.exclude(c==null?null:c.getPackageName());radio.connect(c);}
         projectionError=false;ui.drawPage(false);

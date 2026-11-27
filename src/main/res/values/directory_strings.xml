@@ -1,0 +1,31 @@
+<resources>
+    <string name="directory_all">All countries</string>
+    <string name="directory_country">Station country</string>
+    <string name="directory_credit">Logo credits</string>
+
+    <string-array name="directory_regions">
+        <item>National stations</item>
+        <item>Music</item>
+        <item>Sports</item>
+        <item>Children’s stations</item>
+        <item>Andalusia</item>
+        <item>Valencian Community</item>
+        <item>Catalonia</item>
+        <item>Castile and León</item>
+        <item>Community of Madrid</item>
+        <item>Galicia</item>
+        <item>Castile-La Mancha</item>
+        <item>Basque Country</item>
+        <item>Aragon</item>
+        <item>Balearic Islands</item>
+        <item>Canary Islands</item>
+        <item>Region of Murcia</item>
+        <item>Asturias</item>
+        <item>Extremadura</item>
+        <item>Cantabria</item>
+        <item>Navarre</item>
+        <item>La Rioja</item>
+        <item>Ceuta</item>
+        <item>Melilla</item>
+    </string-array>
+</resources>

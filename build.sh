@@ -24,9 +24,16 @@ build_dir="$(mktemp -d "$cache/compile.XXXXXXXX")"
 trap 'rm -rf "$build_dir"' EXIT
 mkdir "$build_dir/generated" "$build_dir/classes" "$build_dir/dex"
 
+assets="$sources/assets"
+if [[ -d "$project_dir/catalogo/logos" ]]; then
+    assets="$build_dir/assets"
+    cp -R "$sources/assets" "$assets"
+    python3 "$project_dir/tools/unpack_logos.py" "$project_dir/catalogo/logos" "$assets"
+fi
+
 "$tools_dir/aapt2" compile --dir "$sources/res" -o "$build_dir/resources.zip"
 "$tools_dir/aapt2" link -I "$platform_jar" --manifest "$sources/AndroidManifest.xml" \
-    -A "$sources/assets" --java "$build_dir/generated" -o "$build_dir/base.apk" "$build_dir/resources.zip"
+    -A "$assets" --java "$build_dir/generated" -o "$build_dir/base.apk" "$build_dir/resources.zip"
 
 mapfile -d '' java_sources < <(find "$sources/java" "$build_dir/generated" -name '*.java' -print0)
 "$JAVA_HOME/bin/javac" --release 8 -encoding UTF-8 -classpath "$platform_jar:$sdk_root/platforms/android-35/optional/android.car.jar" \

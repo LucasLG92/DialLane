@@ -10,6 +10,8 @@
     <string name="opt_link_apps">Link apps</string>
     <string name="opt_restore_apps">Restore hidden apps</string>
     <string name="opt_default_home">Default home app</string>
+    <string name="opt_language">App language</string>
+    <string name="opt_system_language">System default</string>
     <string name="opt_device">Device</string>
     <string name="opt_diagnostics">Device information and diagnostics</string>
     <string name="opt_android_settings">Android settings</string>

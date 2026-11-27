@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="directory_all">Todos os países</string>
+    <string name="directory_country">País da estação</string>
+    <string name="directory_credit">Créditos do logótipo</string>
+
+    <string-array name="directory_regions">
+        <item>Estações nacionais</item>
+        <item>Música</item>
+        <item>Desporto</item>
+        <item>Estações infantis</item>
+        <item>Andaluzia</item>
+        <item>Comunidade Valenciana</item>
+        <item>Catalunha</item>
+        <item>Castela e Leão</item>
+        <item>Comunidade de Madrid</item>
+        <item>Galiza</item>
+        <item>Castela-Mancha</item>
+        <item>País Basco</item>
+        <item>Aragão</item>
+        <item>Ilhas Baleares</item>
+        <item>Ilhas Canárias</item>
+        <item>Região de Múrcia</item>
+        <item>Astúrias</item>
+        <item>Estremadura</item>
+        <item>Cantábria</item>
+        <item>Navarra</item>
+        <item>La Rioja</item>
+        <item>Ceuta</item>
+        <item>Melilha</item>
+    </string-array>
+</resources>

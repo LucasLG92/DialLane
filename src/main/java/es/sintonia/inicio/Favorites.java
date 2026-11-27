@@ -38,7 +38,7 @@ final class Favorites {
         if(i<0) list.add(station); else list.set(i,station);
         save();
     }
-    void identify(Station live,SpanishStations.Entry identity){
+    void identify(Station live,StationDirectory.Entry identity){
         if(live==null||identity==null)return;
         int i=index(live);if(i<0)return;
         Station saved=list.get(i);

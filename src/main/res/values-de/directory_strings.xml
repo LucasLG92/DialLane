@@ -1,0 +1,31 @@
+<resources>
+    <string name="directory_all">Alle Länder</string>
+    <string name="directory_country">Land des Senders</string>
+    <string name="directory_credit">Bildnachweis</string>
+
+    <string-array name="directory_regions">
+        <item>Landesweite Sender</item>
+        <item>Musik</item>
+        <item>Sport</item>
+        <item>Kindersender</item>
+        <item>Andalusien</item>
+        <item>Valencia</item>
+        <item>Katalonien</item>
+        <item>Kastilien und León</item>
+        <item>Region Madrid</item>
+        <item>Galicien</item>
+        <item>Kastilien-La Mancha</item>
+        <item>Baskenland</item>
+        <item>Aragonien</item>
+        <item>Balearen</item>
+        <item>Kanarische Inseln</item>
+        <item>Region Murcia</item>
+        <item>Asturien</item>
+        <item>Extremadura</item>
+        <item>Kantabrien</item>
+        <item>Navarra</item>
+        <item>La Rioja</item>
+        <item>Ceuta</item>
+        <item>Melilla</item>
+    </string-array>
+</resources>

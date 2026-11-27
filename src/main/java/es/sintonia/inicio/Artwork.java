@@ -23,13 +23,30 @@ final class Artwork {
     private final HashSet<String> requested=new HashSet<>();
     private boolean closed;
     Artwork(Context c,Runnable cb){context=c;update=cb;}
-    interface CatalogueReady { void onReady(SpanishStations stations); }
+    interface CatalogueReady { void onReady(StationDirectory stations); }
     void loadCatalogue(CatalogueReady callback) {
         worker.execute(() -> {
-            SpanishStations stations = SpanishStations.get(context);
+            StationDirectory stations = StationDirectory.get(context);
             main.post(() -> { if (!closed) callback.onReady(stations); });
         });
     }
+    interface CreditReady { void show(String text); }
+
+    void credit(String artId, CreditReady callback) {
+        worker.execute(() -> {
+            try (BufferedReader input = new BufferedReader(new InputStreamReader(
+                    context.getAssets().open("artwork.tsv"), "UTF-8"))) {
+                for (String line; (line = input.readLine()) != null;) {
+                    if (!line.startsWith(artId + "\t")) continue;
+                    String[] row = line.split("\t", -1);
+                    String text = row[1] + "\n\n" + row[2] + "\n" + row[3] + "\n" + row[4] + "\n\n" + row[5];
+                    main.post(() -> { if (!closed) callback.show(text); });
+                    return;
+                }
+            } catch (IOException ignored) {}
+        });
+    }
+
     Bitmap metadata(MediaMetadata data){
         if(data==null)return null;
         Bitmap b=data.getDescription().getIconBitmap();
@@ -82,10 +99,10 @@ final class Artwork {
             return new File(context.getFilesDir(),s.toString());
         }catch(Exception impossible){throw new IllegalStateException(impossible);}
     }
-    Bitmap logo(SpanishStations.Entry entry){
+    Bitmap logo(StationDirectory.Entry entry){
         if(entry==null)return null;
         // Regional editions can share a logo ID but have different initials.
-        String key="catalog:"+entry.logo+":"+entry.name;
+        String key="catalog:"+entry.logo+":"+entry.bundledArt+":"+entry.name;
         return requestImage(key,()->{
             try{
                 File external=context.getExternalFilesDir(null);
@@ -98,6 +115,12 @@ final class Artwork {
                     }
                 }
             }catch(IOException|RuntimeException ignored){}
+            if (!entry.bundledArt.isEmpty()) {
+                try {
+                    Bitmap bundled = decode(() -> context.getAssets().open("logos/" + entry.bundledArt + ".webp"), true);
+                    if (bundled != null) return bundled;
+                } catch (IOException ignored) {}
+            }
             return monogram(entry);
         });
     }
@@ -105,7 +128,7 @@ final class Artwork {
     private static final int[] TILE_COLORS={
         0xff245456,0xff384f65,0xff654d39,0xff55465e,0xff365546,0xff654649
     };
-    private static Bitmap monogram(SpanishStations.Entry entry){
+    private static Bitmap monogram(StationDirectory.Entry entry){
         String[] words=entry.name.toUpperCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+");
         String first="",last="";
         for(String word:words){

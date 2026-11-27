@@ -20,6 +20,7 @@ public final class RadioFixture extends MediaBrowserService {
     private static final int[] FREQUENCIES = {89100, 96000, 100400, 106300};
     private int index = 1;
     private boolean rawChannel;
+    private String piFixture = "";
     private boolean hideRne, many, presetOnly;
     private boolean playing = true;
     private MediaSession session;
@@ -77,6 +78,10 @@ public final class RadioFixture extends MediaBrowserService {
             String mode=intent.getStringExtra("catalogMode");
             many="many".equals(mode);hideRne="reduced".equals(mode);presetOnly="presets".equals(mode);
             notifyChildrenChanged("root");
+        }
+        if (intent != null && intent.hasExtra("piFixture")) {
+            piFixture = intent.getStringExtra("piFixture");
+            update("PI_ONLY");
         }
         return START_NOT_STICKY;
     }
@@ -157,6 +162,14 @@ public final class RadioFixture extends MediaBrowserService {
                     .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, "channel:87500")
                     .putString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE, "87,5 MHz")
                     .putString(MediaMetadata.METADATA_KEY_MEDIA_URI, "broadcastradio://program/AMFM_FREQUENCY/87500");
+        }
+        if ("us".equals(piFixture) || "gb".equals(piFixture)) {
+            boolean uk = "gb".equals(piFixture);
+            data = new MediaMetadata.Builder()
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE, uk ? "98.5 MHz" : "90.3 MHz")
+                    .putString(MediaMetadata.METADATA_KEY_MEDIA_URI,
+                            uk ? "broadcastradio://program/RDS_PI/0xC201?AMFM_FREQUENCY=98500"
+                               : "broadcastradio://program/RDS_PI/0x1CF5?AMFM_FREQUENCY=90300");
         }
         session.setMetadata(data.build());
         session.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY

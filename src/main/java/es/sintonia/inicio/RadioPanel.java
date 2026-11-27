@@ -186,10 +186,10 @@ final class RadioPanel extends LinearLayout {
     private void updateRows(){
         if(adapter==null)return;
         List<Station> source=favorites?host.favs.list:host.radio.availableStations();
-        String term=SpanishStations.key(search.getText().toString());
+        String term=StationDirectory.key(search.getText().toString());
         shown.clear();
         for(Station station:source){
-            if(term.isEmpty()||SpanishStations.key(host.names.display(station)+" "+station.bandLabel()).contains(term))
+            if(term.isEmpty()||StationDirectory.key(host.names.display(station)+" "+station.bandLabel()).contains(term))
                 shown.add(station);
         }
         String status=favorites?"":host.radio.searchStatus();

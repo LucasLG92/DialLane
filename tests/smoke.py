@@ -54,6 +54,25 @@ shell("am", "force-stop", "es.sintonia.inicio")
 shell("am", "start", "-W", "-n", "es.sintonia.inicio/.MainActivity")
 locate("Guarda tus emisoras desde Radio.")
 tap("Radio")
+# The fixture transmits in Spain, independently of the emulator's system region.
+def choose_country(current, target):
+    tap("Opciones de radio")
+    tap("Directorio de emisoras")
+    tap(current)
+    for _ in range(20):
+        screen = tree()
+        if any(n.get("text") == target for n in screen):
+            break
+        scroll = next(n for n in screen if n.get("class") == "android.widget.ListView")
+        l, t, r, b = map(int, re.findall(r"-?\d+", scroll.get("bounds")))
+        x = str((l + r) // 2)
+        shell("input", "swipe", x, str(b - 24), x, str(t + 24), "520")
+        time.sleep(.25)
+    tap(target)
+    tap("CERRAR")
+
+
+choose_country("Todos los países", "España")
 tap("Guardar LOS40")
 tap("Favoritas")
 locate("Quitar de favoritas LOS40")
@@ -96,3 +115,19 @@ try:
 finally:
     external_volume(initial)
 print("FM integrada, identificación PI española, favoritos, volumen y cambio de fuente verificados.")
+
+# The same PI must not borrow another country's identity when only a frequency is reported.
+tap("Radio")
+fixture = "es.sintonia.prueba/.RadioFixture"
+try:
+    shell("am", "startservice", "-n", fixture, "--es", "piFixture", "us")
+    locate("FM  ·  90,3 MHz")
+    assert all(n.get("text") != "KEXP" for n in tree())
+    choose_country("España", "Estados Unidos")
+    locate("KEXP")
+    shell("am", "startservice", "-n", fixture, "--es", "piFixture", "gb")
+    choose_country("Estados Unidos", "Reino Unido")
+    locate("BBC Radio 1")
+finally:
+    shell("am", "startservice", "-n", fixture, "--es", "piFixture", "off")
+print("RBDS por país comprobado sin nombre ni imagen del sintonizador.")

@@ -1,4 +1,4 @@
-DialLane 14.3
+DialLane 14.4
 
 English
 
@@ -15,3 +15,8 @@ https://github.com/LaQuay/TDTChannels/blob/0944dd91c1e9e532737f20b84b3667c001e1f
 https://github.com/google/material-design-icons
 
 DialLane genera sus propios distintivos para las emisoras. Los nombres y las marcas pertenecen a sus titulares. La aplicación puede mostrar imágenes del sintonizador local o del usuario. Peamux y RNE sirvieron de referencia inicial para la identificación RDS. El archivo catalogo/rds-pi.tsv del código fuente recoge la documentación independiente de cada código PI conservado.
+
+International names and aliases come from Wikidata (CC0). Artwork from Wikimedia Commons is credited individually in artwork.tsv, also accessible through the station directory. Files were cropped, resized and padded for the launcher and retain the license listed for each file.
+Los nombres y alias internacionales proceden de Wikidata (CC0). En artwork.tsv y en el directorio de emisoras se pueden consultar autor, fuente y licencia por imagen. Los archivos se han recortado, redimensionado y centrado para el launcher. Las licencias de origen se conservan.
+
+UK RDS assignments contain public sector information from Ofcom licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

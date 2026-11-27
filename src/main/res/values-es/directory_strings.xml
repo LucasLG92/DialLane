@@ -1,0 +1,31 @@
+<resources>
+    <string name="directory_all">Todos los países</string>
+    <string name="directory_country">País de la emisora</string>
+    <string name="directory_credit">Créditos del logotipo</string>
+
+    <string-array name="directory_regions">
+        <item>Nacionales</item>
+        <item>Musicales</item>
+        <item>Deportivas</item>
+        <item>Infantiles</item>
+        <item>Andalucía</item>
+        <item>Comunidad Valenciana</item>
+        <item>Cataluña</item>
+        <item>Castilla y León</item>
+        <item>Comunidad de Madrid</item>
+        <item>Galicia</item>
+        <item>Castilla-La Mancha</item>
+        <item>País Vasco</item>
+        <item>Aragón</item>
+        <item>Islas Baleares</item>
+        <item>Canarias</item>
+        <item>Región de Murcia</item>
+        <item>Asturias</item>
+        <item>Extremadura</item>
+        <item>Cantabria</item>
+        <item>Navarra</item>
+        <item>La Rioja</item>
+        <item>Ceuta</item>
+        <item>Melilla</item>
+    </string-array>
+</resources>
