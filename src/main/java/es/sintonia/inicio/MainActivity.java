@@ -464,7 +464,7 @@ public final class MainActivity extends Activity {
         return apple==android?null:apple?Shortcut.CARPLAY:Shortcut.ANDROID_AUTO;
     }
     boolean projectionFailed(){return projectionError;}
-    String projectionLabel(){Shortcut kind=projectionKind();return getString(kind==null?R.string.main_connection:kind.label);}
+    int projectionLabel(){Shortcut kind=projectionKind();return kind==null?R.string.main_connection:kind.label;}
     void openProjection(){
         Shortcut kind=projectionKind();
         if(kind!=null){openShortcut(kind);return;}

@@ -107,17 +107,12 @@ final class ConnectionPanel extends ScrollView {
         corner.setGradientRadius(d.dp(width*.62f));
         hero.setBackground(new LayerDrawable(new Drawable[]{surface,corner}));
 
-        int size=compact?40:56;
-        FrameLayout plate=new FrameLayout(host);
-        int base=apple?(d.light?0xff208757:0xff20553c):(d.light?0xff235583:0xff233e5d);
-        plate.setBackground(d.shape(base,Design.mix(base,tint,.35f),compact?12:16));
-        ImageView mark=d.icon(R.drawable.ic_link,tint);
-        int glyph=d.dp(size*.62f);
-        plate.addView(mark,new FrameLayout.LayoutParams(glyph,glyph,Gravity.CENTER));
+        int size=compact?44:64;
+        ImageView mark=d.icon(apple?R.drawable.icon_carplay:R.drawable.icon_android_auto);
         FrameLayout.LayoutParams logo=new FrameLayout.LayoutParams(d.dp(size),d.dp(size),Gravity.TOP|Gravity.LEFT);
         logo.leftMargin=d.dp(inset);
         logo.topMargin=d.dp(inset);
-        hero.addView(plate,logo);
+        hero.addView(mark,logo);
 
         TextView title=d.text(name,compact?27:37,ink,true);
         title.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));

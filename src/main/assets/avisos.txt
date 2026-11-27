@@ -1,4 +1,4 @@
-DialLane 14.6
+DialLane 14.6.1
 
 English
 
@@ -20,3 +20,8 @@ International names and aliases come from Wikidata (CC0). Artwork from Wikimedia
 Los nombres y alias internacionales proceden de Wikidata (CC0). En artwork.tsv y en el directorio de emisoras se pueden consultar autor, fuente y licencia por imagen. Los archivos se han recortado, redimensionado y centrado para el launcher. Las licencias de origen se conservan.
 
 UK RDS assignments contain public sector information from Ofcom licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+CarPlay is a trademark of Apple Inc. Android Auto is a trademark of Google LLC. Their launcher icons identify their respective phone projection services.
+CarPlay es una marca de Apple Inc. y Android Auto es una marca de Google LLC. Sus iconos identifican cada servicio de proyección.
+https://support.apple.com/guide/iphone/connect-to-carplay-iph6860e6b53/ios
+https://partnermarketinghub.withgoogle.com/brands/android-auto/visual-identity/visual-identity/

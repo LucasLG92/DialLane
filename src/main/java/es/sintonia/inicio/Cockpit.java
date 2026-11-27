@@ -130,10 +130,11 @@ final class Cockpit {
             String section=pages[i];
             boolean active=page.equals(section);
             boolean locked=a.restricted()&&(i==3||i==4);
-            String title=i==2?a.projectionLabel():a.getString(pageLabels[i]);
-            boolean dual=i==2 && title.equals(a.getString(R.string.main_connection));
-            int resource=i==2 && title.equals("CarPlay")?R.drawable.icon_projection:
-                    i==2 && title.equals("Android Auto")?R.drawable.icon_android_auto:icons[i];
+            boolean projection=i==2;
+            int labelId=projection?a.projectionLabel():pageLabels[i];
+            String title=a.getString(labelId);
+            boolean dual=projection && labelId==R.string.main_connection;
+            int resource=projection?(labelId==R.string.android_auto?R.drawable.icon_android_auto_mono:R.drawable.icon_carplay_mono):icons[i];
             int ink=locked?0xff929793:0xfff1f4f3;
             int iconSize=shortRail?25:narrow?28:36;
             int radius=shortRail?12:16;
@@ -155,14 +156,14 @@ final class Cockpit {
             LinearLayout symbols=d.box(false);
             symbols.setGravity(Gravity.CENTER);
             iconArea.addView(symbols,new FrameLayout.LayoutParams(-1,-1));
-            addRailIcon(symbols,dual?R.drawable.icon_projection:resource,iconSize,active,ink,accent);
+            addRailIcon(symbols,resource,iconSize,projection,active,ink,accent);
             if(dual){
                 View separator=d.line(active?Color.WHITE:ink);
                 separator.setRotation(21);
                 LinearLayout.LayoutParams sep=new LinearLayout.LayoutParams(d.dp(1.5f),d.dp(iconSize*.52f));
                 sep.leftMargin=sep.rightMargin=d.dp(1);
                 symbols.addView(separator,sep);
-                addRailIcon(symbols,R.drawable.icon_android_auto,iconSize,active,ink,accent);
+                addRailIcon(symbols,R.drawable.icon_android_auto_mono,iconSize,true,active,ink,accent);
             }
             if(i==2 && (a.projectionFailed() || a.vehicle.projectionKnown && a.vehicle.state>0 && a.vehicle.state!=5)){
                 View dot=new View(a);dot.setBackground(d.shape(a.projectionFailed()?0xffef6464:a.vehicle.state==1||a.vehicle.state==4?accent:0xff34c77b,0,8));
@@ -186,10 +187,10 @@ final class Cockpit {
         return d.light?Design.mix(d.accent,Color.WHITE,.62f):d.accent;
     }
 
-    private void addRailIcon(LinearLayout group,int resource,int size,boolean active,int ink,int accent){
-        ImageView icon=d.icon(resource,active?accent:ink);
+    private void addRailIcon(LinearLayout group,int resource,int size,boolean branded,boolean active,int ink,int accent){
+        ImageView icon=branded?d.icon(resource):d.icon(resource,active?accent:ink);
         group.addView(icon,new LinearLayout.LayoutParams(d.dp(size),d.dp(size)));
-        if(active)selectedRailIcons.add(icon);
+        if(active && !branded)selectedRailIcons.add(icon);
     }
 
     private void addConnectivityFooter(int height){

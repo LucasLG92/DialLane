@@ -101,12 +101,17 @@ final class Design {
         t.setIncludeFontPadding(false);
         return t;
     }
-    ImageView icon(int resource,int color) {
+    ImageView icon(int resource) {
         ImageView i=new ImageView(context);
         i.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        i.setImageResource(resource); i.setImageTintList(ColorStateList.valueOf(color));
+        i.setImageResource(resource);
         i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return i;
+    }
+    ImageView icon(int resource,int color) {
+        ImageView view=icon(resource);
+        view.setImageTintList(ColorStateList.valueOf(color));
+        return view;
     }
     FrameLayout control(int resource,String label,boolean enabled,boolean main,Runnable action) {
         FrameLayout b=new FrameLayout(context);
