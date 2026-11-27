@@ -1,0 +1,17 @@
+DialLane 14.3
+
+English
+
+The Spanish station directory adapts RADIO.md by LaQuay and the TDTChannels contributors, revision 0944dd91c1e9e532737f20b84b3667c001e1fb08, under the Apache License 2.0. DialLane selected Spanish entries, grouped variants, and added search aliases and RDS identification. Material Icons by Google are also licensed under Apache 2.0. The full license is in licencia_apache.txt.
+https://github.com/LaQuay/TDTChannels/blob/0944dd91c1e9e532737f20b84b3667c001e1fb08/RADIO.md
+https://github.com/google/material-design-icons
+
+DialLane generates its own station tiles. Station names and trademarks belong to their owners. The app can display artwork supplied by a local tuner or by the user. The initial RDS lookup used Peamux and RNE. Each retained PI code is independently documented in catalogo/rds-pi.tsv in the source distribution.
+
+Español
+
+El catálogo de emisoras españolas adapta RADIO.md de LaQuay y los colaboradores de TDTChannels, revisión 0944dd91c1e9e532737f20b84b3667c001e1fb08, bajo la licencia Apache 2.0. DialLane seleccionó las emisoras españolas, agrupó variantes y añadió alias de búsqueda e identificación RDS. Los iconos derivados de Material Icons de Google también se distribuyen bajo Apache 2.0. El texto completo de la licencia figura en licencia_apache.txt.
+https://github.com/LaQuay/TDTChannels/blob/0944dd91c1e9e532737f20b84b3667c001e1fb08/RADIO.md
+https://github.com/google/material-design-icons
+
+DialLane genera sus propios distintivos para las emisoras. Los nombres y las marcas pertenecen a sus titulares. La aplicación puede mostrar imágenes del sintonizador local o del usuario. Peamux y RNE sirvieron de referencia inicial para la identificación RDS. El archivo catalogo/rds-pi.tsv del código fuente recoge la documentación independiente de cada código PI conservado.

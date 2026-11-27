@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.sintonia.fmcheck">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35" />
+    <queries>
+        <package android:name="com.example.openradiofm" />
+        <intent><action android:name="android.car.intent.action.PLAY_BROADCASTRADIO" /></intent>
+        <intent><action android:name="android.media.browse.MediaBrowserService" /></intent>
+    </queries>
+    <application />
+    <instrumentation android:name="es.sintonia.inicio.Probe" android:targetPackage="es.sintonia.fmcheck" />
+</manifest>

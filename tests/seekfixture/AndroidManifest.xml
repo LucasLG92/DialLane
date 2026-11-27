@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.example.openradiofm">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35" />
+    <application android:label="Proveedor de búsqueda FM de laboratorio">
+        <service android:name=".service.RadioMediaService" android:exported="true">
+            <intent-filter><action android:name="android.media.browse.MediaBrowserService" /></intent-filter>
+        </service>
+        <receiver android:name=".receiver.OemRadioWidgetReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="customize/radio/seek_up" />
+                <action android:name="customize/radio/seek_down" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

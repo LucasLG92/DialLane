@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.sintonia.prueba" android:versionCode="2" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35" />
+    <application android:hasCode="true">
+        <activity android:name="android.app.Activity" android:exported="false" />
+        <activity-alias android:name=".Fm" android:targetActivity="android.app.Activity" android:label="Radio FM de prueba" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".Dsp" android:targetActivity="android.app.Activity" android:label="Ecualizador de prueba" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".CarPlay" android:targetActivity="android.app.Activity" android:label="CarPlay de prueba" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+
+        <activity-alias android:name=".AndroidAuto" android:targetActivity="android.app.Activity" android:label="Android Auto de prueba" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
+        <service android:name=".RadioFixture" android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+                <action android:name="android.car.intent.action.PLAY_BROADCASTRADIO" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

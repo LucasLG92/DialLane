@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.sintonia.pruebamedia.uno">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="25"/>
+    <application android:label="Reproductor de prueba">
+        <service android:name="es.sintonia.check.PlayerService" android:exported="true"/>
+    </application>
+</manifest>

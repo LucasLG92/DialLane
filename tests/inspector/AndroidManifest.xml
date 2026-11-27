@@ -1,0 +1,1 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="es.sintonia.qa"><uses-sdk android:minSdkVersion="23" android:targetSdkVersion="32"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application android:label="Pruebas DialLane"/><instrumentation android:name=".Tree" android:targetPackage="es.sintonia.qa"/></manifest>

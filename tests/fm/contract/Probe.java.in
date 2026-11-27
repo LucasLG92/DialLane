@@ -1,0 +1,148 @@
+package es.sintonia.inicio;
+
+import android.app.Instrumentation;
+import android.content.ComponentName;
+import android.media.MediaMetadata;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.FutureTask;
+
+/** Exercises the real launcher adapter against the separate RadioFixture service. */
+public final class Probe extends Instrumentation {
+    private RadioSession radio;
+    private boolean open;
+    private void mode(String value) {
+        android.content.Intent i = new android.content.Intent().setClassName("es.sintonia.prueba","es.sintonia.prueba.RadioFixture");
+        getTargetContext().startService(i.putExtra("catalogMode",value));
+    }
+
+    @Override public void onCreate(Bundle arguments) {
+        super.onCreate(arguments);
+        open="true".equals(arguments.getString("open"));
+        start();
+    }
+
+    @Override public void onStart() {
+        Bundle report = new Bundle();
+        try {
+            main(() -> {
+                radio = new RadioSession(getTargetContext(), () -> {});
+                radio.connect(null);
+                return null;
+            });
+            if (open) {
+                await(() -> radio.canSweep() && radio.current().kilohertz==96000,"receptor físico de pruebas");
+                check(main(() -> radio.availableStations().isEmpty()),"presets fuera de las detecciones");
+                main(() -> {radio.startSweep();return null;});
+                await(() -> !radio.searching() && radio.availableStations().size()==3,"barrido completo con vuelta");
+                check(main(() -> radio.tune(Station.manual("Prueba",96000))),"elegir frecuencia del barrido");
+                await(() -> radio.current().kilohertz==96000,"reproduce la elección");
+                check(main(() -> radio.step(false)),"seek físico anterior");
+                await(() -> radio.current().kilohertz==89100 && radio.canStep(true),"seek confirmado");
+                main(() -> {radio.startSweep();radio.cancelSearch();return null;});
+                SystemClock.sleep(900);
+                check(main(() -> !radio.searching() && radio.availableStations().isEmpty()),"cancelación sin reanudar");
+            } else {
+                await(() -> radio.connected() && "es.sintonia.prueba".equals(radio.packageName())
+                        && radio.availableStations().size() == 4 && radio.hasBandSelection(), "descubrimiento y catálogo");
+                await(() -> radio.current() != null && radio.current().kilohertz == 96000, "frecuencia inicial");
+                check(main(() -> radio.canSilence() && radio.toggle()), "silenciar");
+                await(() -> !radio.isPlaying(), "confirmación de silencio");
+                check(main(radio::activate), "activar");
+                await(radio::isPlaying, "confirmación de reproducción");
+                check(main(() -> radio.canStep(true)), "siguiente");
+                main(() -> { radio.step(true); return null; });
+                await(() -> radio.current() != null && radio.current().kilohertz == 100400
+                        && radio.availableStations().size() == 4, "avance por frecuencia sin usar el skip a preset");
+                check(main(() -> radio.tune(Station.manual("Canal físico", 87500))), "sintonía por URI");
+                await(() -> radio.current() != null && radio.current().kilohertz == 87500
+                        && radio.availableStations().size() == 4, "frecuencia sin señal excluida de emisoras");
+                check(main(() -> radio.tune(Station.manual("LOS40", 96000))), "sintonía por ID");
+                await(() -> radio.current() != null && radio.current().kilohertz == 96000, "retorno a la emisora");
+                mode("many");
+                await(() -> radio.availableStations().size()>425 && !radio.loadingPrograms(),"más de 400 programas");
+                mode("reduced");
+                await(() -> radio.availableStations().size()==3 && !radio.loadingPrograms(),"catálogo reducido sin residuos");
+                mode("presets");
+                await(() -> !radio.offersPrograms() && radio.availableStations().isEmpty() && !radio.canStep(true),"solo favoritos sin skip ambiguo");
+            }
+            main(() -> { radio.disconnect(); return null; });
+            verifySessionOnly();
+            report.putString("result", "OK");
+            finish(-1, report);
+        } catch (Throwable failure) {
+            report.putString("error", android.util.Log.getStackTraceString(failure));
+            finish(0, report);
+        }
+    }
+
+    private MediaMetadata metadata(String uri) {
+        return new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,"Prueba FM")
+                .putString(MediaMetadata.METADATA_KEY_MEDIA_URI,uri).build();
+    }
+    private void verifySessionOnly() throws Exception {
+        String ownPackage = getTargetContext().getPackageName();
+        ComponentName chosen = new ComponentName(ownPackage, ownPackage + ".Fm");
+        Uri target = Station.manual("Prueba", 99300).uri;
+        java.util.concurrent.atomic.AtomicReference<Uri> tuned = new java.util.concurrent.atomic.AtomicReference<>();
+        MediaSession session = main(() -> {
+            MediaSession test = new MediaSession(getTargetContext(), "FM sin navegador");
+            test.setCallback(new MediaSession.Callback() {
+                @Override public void onPlayFromUri(Uri uri, Bundle extras) { tuned.set(uri); }
+            });
+            test.setPlaybackState(new PlaybackState.Builder().setState(PlaybackState.STATE_PLAYING,0,1)
+                    .setActions(PlaybackState.ACTION_PLAY_FROM_URI | PlaybackState.ACTION_PAUSE).build());
+            test.setActive(true);
+            return test;
+        });
+        try {
+            main(() -> {
+                session.setMetadata(metadata(target.toString()));
+                radio.connect(new ComponentName("es.otro.fabricante", "es.otro.fabricante.Fm"));
+                radio.syncActive(session.getController());
+                check(!radio.connected(),"ignora sesiones de otro paquete");
+                radio.connect(chosen);
+                session.setMetadata(metadata("https://example.invalid/fm"));
+                radio.syncActive(session.getController());
+                check(!radio.connected(),"ignora una fuente de red");
+                session.setMetadata(metadata("broadcastradio://program/AMFM_FREQUENCY/810"));
+                radio.syncActive(session.getController());
+                check(!radio.connected(),"ignora una emisora AM");
+                session.setMetadata(metadata(target.toString()));
+                radio.syncActive(session.getController());
+                check(radio.connected() && radio.current().kilohertz == 99300,"FM sin navegador");
+                check(!radio.canStep(true) && !radio.canSweep(),"no inventa búsqueda física");
+                check(radio.tune(Station.manual("Otra",102100)),"sintonía por sesión explícita");
+                return null;
+            });
+            await(() -> Station.manual("Otra",102100).uri.equals(tuned.get()),"entrega de orden FM");
+            main(() -> {radio.syncActive(null);check(!radio.connected(),"pérdida de acceso");return null;});
+        } finally {
+            main(() -> {radio.disconnect();session.release();return null;});
+        }
+    }
+
+    private <T> T main(Callable<T> call) throws Exception {
+        FutureTask<T> result = new FutureTask<>(call);
+        runOnMainSync(result);
+        return result.get();
+    }
+
+    private void await(Callable<Boolean> condition, String action) throws Exception {
+        long deadline = SystemClock.elapsedRealtime() + 7000;
+        do {
+            if (main(condition)) return;
+            SystemClock.sleep(50);
+        } while (SystemClock.elapsedRealtime() < deadline);
+        throw new AssertionError(action);
+    }
+
+    private static void check(boolean success, String action) {
+        if (!success) throw new AssertionError(action);
+    }
+}

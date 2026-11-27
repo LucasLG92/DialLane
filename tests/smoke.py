@@ -1,0 +1,98 @@
+"""Comprobación del APK en un emulador aislado con una instalación nueva de DialLane."""
+import argparse
+import base64
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("serial", help="Serie emulator-... del emulador de pruebas")
+args = parser.parse_args()
+if not re.fullmatch(r"emulator-\d+", args.serial):
+    parser.error("Usa un emulador para las pruebas con proveedores ficticios.")
+adb_path = Path(os.environ["ANDROID_SDK_ROOT"]) / "platform-tools" / "adb"
+
+def adb(*parts):
+    return subprocess.check_output([str(adb_path), "-s", args.serial, *parts], text=True, timeout=45)
+
+def shell(*parts):
+    return adb("shell", *parts)
+
+def tree():
+    result = shell("am", "instrument", "-w", "es.sintonia.qa/.Tree")
+    encoded = re.search(r"tree=(\S+)", result)
+    if encoded:
+        return list(ET.fromstring(base64.b64decode(encoded[1])).iter("node"))
+    return []
+
+def locate(label):
+    for _ in range(15):
+        matches = [n for n in tree() if label in (n.get("text"), n.get("content-desc"))]
+        if matches:
+            return next((n for n in matches if n.get("clickable") == "true"), matches[0])
+        time.sleep(.3)
+    raise AssertionError(f"No se encontró en pantalla: {label}")
+
+def tap(label):
+    bounds = list(map(int, re.findall(r"-?\d+", locate(label).get("bounds"))))
+    l, t, r, b = bounds
+    shell("input", "tap", str((l+r)//2), str((t+b)//2))
+    time.sleep(.35)
+
+for app in ("inspector", "fm", "uno"):
+    adb("install", "-r", str(root / "build" / "tests" / f"{app}.apk"))
+# This fixture asserts Spanish text. Run it with an explicit app locale on API 33+.
+if int(shell("getprop", "ro.build.version.sdk").strip()) >= 33:
+    shell("cmd", "locale", "set-app-locales", "es.sintonia.inicio", "--locales", "es-ES")
+# Android's one-off immersive-mode tutorial can cover the first station row.
+shell("settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+shell("am", "force-stop", "es.sintonia.inicio")
+shell("am", "start", "-W", "-n", "es.sintonia.inicio/.MainActivity")
+locate("Guarda tus emisoras desde Radio.")
+tap("Radio")
+tap("Guardar LOS40")
+tap("Favoritas")
+locate("Quitar de favoritas LOS40")
+tap("Disponibles")
+tap("Sintonizar Cadena SER, 100,4 FM")
+locate("FM  ·  100,4 MHz")
+tap("Guardar COPE")
+locate("Quitar de favoritas COPE")
+locate("FM  ·  100,4 MHz")
+tap("Quitar de favoritas COPE")
+tap("Sintonizar LOS40, 96,0 FM")
+tap("Inicio")
+locate("LOS40, 96,0 FM")
+locate("Blinding Lights")
+tap("Emisora anterior")
+locate("Radio Nacional")
+tap("LOS40, 96,0 FM")
+tap("Silenciar FM")
+tap("Activar sonido FM")
+tap("Emisora siguiente")
+locate("Cadena SER")
+shell("cmd", "notification", "allow_listener", "es.sintonia.inicio/.SessionAccess")
+shell("am", "startservice", "-n", "es.sintonia.pruebamedia.uno/es.sintonia.check.PlayerService",
+      "--es", "state", "playing", "--es", "title", "Prueba", "--ez", "art", "false")
+locate("Prueba")
+tap("LOS40, 96,0 FM")
+locate("Blinding Lights")
+# A volume change from another Android application must reach an idle FM screen.
+def external_volume(level):
+    shell("am", "instrument", "-w", "-e", "volume", str(level), "es.sintonia.qa/.Tree")
+    for _ in range(12):
+        if float(locate("Volumen multimedia").get("range-current")) == level:
+            return
+        time.sleep(.2)
+    raise AssertionError(f"Inicio no ha reflejado el volumen {level}")
+
+initial = int(float(locate("Volumen multimedia").get("range-current")))
+try:
+    external_volume(2 if initial != 2 else 3)
+finally:
+    external_volume(initial)
+print("FM integrada, identificación PI española, favoritos, volumen y cambio de fuente verificados.")

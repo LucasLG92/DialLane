@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="opt_appearance">Apariencia</string>
+    <string name="opt_connectivity">Conectividad</string>
+    <string name="opt_audio">Audio</string>
+    <string name="opt_apps">Aplicaciones</string>
+    <string name="opt_system">Sistema</string>
+    <string name="opt_category">Categoría %1$s</string>
+    <string name="opt_manage_apps">Gestión de aplicaciones</string>
+    <string name="opt_link_apps">Vincular aplicaciones</string>
+    <string name="opt_restore_apps">Restaurar aplicaciones ocultas</string>
+    <string name="opt_default_home">Pantalla de inicio predeterminada</string>
+    <string name="opt_device">Dispositivo</string>
+    <string name="opt_diagnostics">Información y diagnóstico</string>
+    <string name="opt_android_settings">Ajustes de Android</string>
+    <string name="opt_reset_heading">Restablecimiento</string>
+    <string name="opt_reset_settings">Restaurar ajustes de DialLane</string>
+    <string name="opt_theme">Tema</string>
+    <string name="opt_theme_accessible">Tema %1$s</string>
+    <string name="opt_schedule">Horario</string>
+    <string name="opt_use_schedule">Usar horario propio</string>
+    <string name="opt_personalization">Personalización</string>
+    <string name="opt_custom">Personalizado</string>
+    <string name="opt_accent">Color de acento</string>
+    <string name="opt_from_art">Según portada</string>
+    <string name="opt_use_art">Acento según la portada</string>
+    <string name="opt_text_size">Tamaño del texto</string>
+    <string name="opt_transparency">Intensidad de transparencia</string>
+    <string name="opt_animations">Animaciones</string>
+    <string name="opt_play_indicator">Indicador de reproducción</string>
+    <string name="opt_sound">Sonido</string>
+    <string name="opt_android_audio">Ajustes de sonido de Android</string>
+    <string name="opt_media_access">Acceso a sesiones multimedia</string>
+    <string name="opt_on_start">Al arrancar</string>
+    <string name="opt_restore_source">Recuperar última fuente</string>
+    <string name="opt_restore_fm">Recuperar última emisora</string>
+    <string name="opt_remember_volume">Recordar volumen multimedia</string>
+    <string name="opt_phone_projection">Proyección del teléfono</string>
+    <string name="opt_connection_choice">Preferencia de conexión</string>
+    <string name="opt_auto_carplay">Abrir CarPlay cuando esté preparado</string>
+    <string name="opt_auto_android">Abrir Android Auto cuando esté preparado</string>
+    <string name="opt_status">Estado</string>
+    <string name="opt_projection_status">Estado de proyección</string>
+    <string name="opt_bluetooth_status">Estado de Bluetooth</string>
+    <string name="opt_day_start">Inicio del día</string>
+    <string name="opt_night_start">Inicio de la noche</string>
+    <string name="opt_label_value">%1$s · %2$s</string>
+    <string name="main_tuner_ready">Sintonizador preparado</string>
+    <string name="main_open_tuner">Abre Radio para activar el sintonizador</string>
+    <string name="main_media">Multimedia</string>
+    <string name="main_frequency_mhz">%1$s MHz</string>
+    <string name="main_mute_fm">Silenciar FM</string>
+    <string name="main_unmute_fm">Activar sonido FM</string>
+    <string name="main_volume">Volumen</string>
+    <string name="main_hardware_volume">El equipo gestiona el volumen desde sus mandos</string>
+    <string name="main_band">Banda</string>
+    <string name="main_missing_frequency">Esta emisora no tiene una frecuencia identificada en el sintonizador. Si la recibes por FM en tu zona, puedes guardar su frecuencia local.</string>
+    <string name="main_save_frequency">Guardar frecuencia</string>
+    <string name="main_tune_frequency">Sintonizar frecuencia</string>
+    <string name="main_tune">Sintonizar</string>
+    <string name="main_no_setting">Este ajuste no está disponible en el equipo</string>
+    <string name="main_no_app">Aplicación no disponible</string>
+    <string name="main_connection">Conexión</string>
+    <string name="main_park_to_connect">Elige la conexión con el vehículo detenido</string>
+    <string name="main_park_to_link">Vincula esta aplicación con el coche detenido</string>
+    <string name="main_receiver_error">Error al abrir el receptor</string>
+    <string name="main_offline">Sin conexión</string>
+    <string name="main_available">Disponible</string>
+    <string name="main_connected">Conectado</string>
+    <string name="main_connecting">Conectando</string>
+    <string name="main_disconnecting">Desconectando</string>
+    <string name="main_no_projection_status">El equipo no publica el estado de proyección</string>
+    <string name="main_projection">Proyección</string>
+    <string name="main_projection_detail">%1$s\n\nCarPlay · %2$s\nAndroid Auto · %3$s</string>
+    <string name="main_open_connection">Abrir conexión</string>
+    <string name="main_unlinked">Sin vincular</string>
+    <string name="diag_title">%1$s %2$s</string>
+    <string name="diag_device">%1$s %2$s\nAndroid %3$s · API %4$d\n%5$s\nPlaca · %6$s\nHardware · %7$s</string>
+    <string name="diag_radio">Radio vinculada · %1$s\nProveedor FM · %2$s\nSesión FM · %3$s</string>
+    <string name="diag_services">CarPlay vinculado · %1$s\nDSP vinculado · %2$s\nSesiones multimedia · %3$s\nProyección · %4$s\nRestricciones de conducción · %5$s</string>
+    <string name="diag_authorized">autorizadas</string>
+    <string name="diag_no_access">sin acceso</string>
+    <string name="diag_state_available">estado disponible</string>
+    <string name="diag_no_state">sin interfaz de estado</string>
+    <string name="diag_active">activas</string>
+    <string name="diag_inactive">inactivas</string>
+    <string name="diag_no_signal">sin señal del vehículo</string>
+    <string name="diag_session_connected">conectada</string>
+    <string name="diag_session_disconnected">sin conexión</string>
+    <string name="main_reset_title">Restaurar DialLane</string>
+    <string name="main_reset_details">Se borrarán los vínculos, las emisoras y las preferencias de DialLane.</string>
+    <string name="main_reset">Restaurar</string>
+    <string-array name="opt_themes">
+        <item>Automático</item>
+        <item>Claro</item>
+        <item>Oscuro</item>
+        <item>OLED</item>
+    </string-array>
+    <string-array name="opt_colors">
+        <item>Verde petróleo</item>
+        <item>Violeta</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Ámbar</item>
+        <item>Coral</item>
+    </string-array>
+    <string-array name="opt_transparency_levels">
+        <item>Ninguno</item>
+        <item>Mínimo</item>
+        <item>Suave</item>
+        <item>Más intenso</item>
+    </string-array>
+    <string-array name="opt_connection_choices">
+        <item>Preguntar</item>
+        <item>CarPlay</item>
+        <item>Android Auto</item>
+    </string-array>
+</resources>

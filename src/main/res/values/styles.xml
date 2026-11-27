@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SintoniaThemeBase" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">#0B0F15</item>
+        <item name="android:statusBarColor">#0B0F15</item>
+        <item name="android:navigationBarColor">#0B0F15</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">#BB91FF</item>
+    </style>
+    <style name="SintoniaTheme" parent="SintoniaThemeBase" />
+</resources>

@@ -1,0 +1,11 @@
+DialLane
+Copyright 2026 DialLane contributors
+
+The Spanish station directory is adapted from LaQuay/TDTChannels,
+revision 0944dd91c1e9e532737f20b84b3667c001e1fb08 (Apache License 2.0).
+DialLane selects Spanish stations, groups names and adds local identifiers.
+See catalogo/README.md for sources and changes.
+
+Some navigation icons are adapted from Google Material Icons
+(https://github.com/google/material-design-icons), Apache License 2.0.
+The station monograms and the test station image are original to this project.

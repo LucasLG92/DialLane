@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="SintoniaTheme" parent="SintoniaThemeBase">
+        <item name="android:windowSplashScreenBackground">#0B0F15</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/icon_app</item>
+    </style>
+</resources>

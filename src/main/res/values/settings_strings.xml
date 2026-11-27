@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="opt_appearance">Appearance</string>
+    <string name="opt_connectivity">Connectivity</string>
+    <string name="opt_audio">Audio</string>
+    <string name="opt_apps">Apps</string>
+    <string name="opt_system">System</string>
+    <string name="opt_category">Category: %1$s</string>
+    <string name="opt_manage_apps">App management</string>
+    <string name="opt_link_apps">Link apps</string>
+    <string name="opt_restore_apps">Restore hidden apps</string>
+    <string name="opt_default_home">Default home app</string>
+    <string name="opt_device">Device</string>
+    <string name="opt_diagnostics">Device information and diagnostics</string>
+    <string name="opt_android_settings">Android settings</string>
+    <string name="opt_reset_heading">Reset</string>
+    <string name="opt_reset_settings">Reset DialLane settings</string>
+    <string name="opt_theme">Theme</string>
+    <string name="opt_theme_accessible">%1$s theme</string>
+    <string name="opt_schedule">Schedule</string>
+    <string name="opt_use_schedule">Use a custom schedule</string>
+    <string name="opt_personalization">Customization</string>
+    <string name="opt_custom">Custom</string>
+    <string name="opt_accent">Accent color</string>
+    <string name="opt_from_art">From artwork</string>
+    <string name="opt_use_art">Match the accent to the artwork</string>
+    <string name="opt_text_size">Text size</string>
+    <string name="opt_transparency">Transparency</string>
+    <string name="opt_animations">Animations</string>
+    <string name="opt_play_indicator">Playback indicator</string>
+    <string name="opt_sound">Sound</string>
+    <string name="opt_android_audio">Android sound settings</string>
+    <string name="opt_media_access">Media session access</string>
+    <string name="opt_on_start">On startup</string>
+    <string name="opt_restore_source">Restore last source</string>
+    <string name="opt_restore_fm">Restore last station</string>
+    <string name="opt_remember_volume">Remember media volume</string>
+    <string name="opt_phone_projection">Phone projection</string>
+    <string name="opt_connection_choice">Preferred connection</string>
+    <string name="opt_auto_carplay">Open CarPlay when ready</string>
+    <string name="opt_auto_android">Open Android Auto when ready</string>
+    <string name="opt_status">Status</string>
+    <string name="opt_projection_status">Projection status</string>
+    <string name="opt_bluetooth_status">Bluetooth status</string>
+    <string name="opt_day_start">Day starts at</string>
+    <string name="opt_night_start">Night starts at</string>
+    <string name="opt_label_value">%1$s · %2$s</string>
+    <string name="main_tuner_ready">Tuner ready</string>
+    <string name="main_open_tuner">Open Radio to activate the tuner</string>
+    <string name="main_media">Media</string>
+    <string name="main_frequency_mhz">%1$s MHz</string>
+    <string name="main_mute_fm">Mute FM</string>
+    <string name="main_unmute_fm">Unmute FM</string>
+    <string name="main_volume">Volume</string>
+    <string name="main_hardware_volume">Use the controls on the head unit to adjust the volume</string>
+    <string name="main_band">Band</string>
+    <string name="main_missing_frequency">The tuner has no frequency for this station. If it broadcasts on FM in your area, you can save its local frequency.</string>
+    <string name="main_save_frequency">Save frequency</string>
+    <string name="main_tune_frequency">Tune to frequency</string>
+    <string name="main_tune">Tune</string>
+    <string name="main_no_setting">This setting is unavailable on this device</string>
+    <string name="main_no_app">App unavailable</string>
+    <string name="main_connection">Connection</string>
+    <string name="main_park_to_connect">Choose a connection when parked</string>
+    <string name="main_park_to_link">Link this app when parked</string>
+    <string name="main_receiver_error">Could not open the receiver</string>
+    <string name="main_offline">Disconnected</string>
+    <string name="main_available">Available</string>
+    <string name="main_connected">Connected</string>
+    <string name="main_connecting">Connecting</string>
+    <string name="main_disconnecting">Disconnecting</string>
+    <string name="main_no_projection_status">This device does not report its projection status</string>
+    <string name="main_projection">Projection</string>
+    <string name="main_projection_detail">%1$s\n\nCarPlay · %2$s\nAndroid Auto · %3$s</string>
+    <string name="main_open_connection">Open connection</string>
+    <string name="main_unlinked">Not linked</string>
+    <string name="diag_title">%1$s %2$s</string>
+    <string name="diag_device">%1$s %2$s\nAndroid %3$s · API %4$d\n%5$s\nBoard · %6$s\nHardware · %7$s</string>
+    <string name="diag_radio">Linked radio app · %1$s\nFM provider · %2$s\nFM session · %3$s</string>
+    <string name="diag_services">Linked CarPlay app · %1$s\nLinked DSP · %2$s\nMedia sessions · %3$s\nProjection · %4$s\nDriving restrictions · %5$s</string>
+    <string name="diag_authorized">authorized</string>
+    <string name="diag_no_access">no access</string>
+    <string name="diag_state_available">status available</string>
+    <string name="diag_no_state">status unavailable</string>
+    <string name="diag_active">active</string>
+    <string name="diag_inactive">inactive</string>
+    <string name="diag_no_signal">no vehicle signal</string>
+    <string name="diag_session_connected">connected</string>
+    <string name="diag_session_disconnected">disconnected</string>
+    <string name="main_reset_title">Reset DialLane</string>
+    <string name="main_reset_details">This will erase your linked apps, saved stations, and DialLane preferences.</string>
+    <string name="main_reset">Reset</string>
+    <string-array name="opt_themes">
+        <item>Automatic</item>
+        <item>Light</item>
+        <item>Dark</item>
+        <item>OLED</item>
+    </string-array>
+    <string-array name="opt_colors">
+        <item>Teal</item>
+        <item>Violet</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Amber</item>
+        <item>Coral</item>
+    </string-array>
+    <string-array name="opt_transparency_levels">
+        <item>None</item>
+        <item>Minimal</item>
+        <item>Subtle</item>
+        <item>Strong</item>
+    </string-array>
+    <string-array name="opt_connection_choices">
+        <item>Ask every time</item>
+        <item>CarPlay</item>
+        <item>Android Auto</item>
+    </string-array>
+</resources>

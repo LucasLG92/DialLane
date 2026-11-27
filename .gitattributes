@@ -1,0 +1,2 @@
+# Empty final fields are part of the tab-separated directory format.
+*.tsv whitespace=-blank-at-eol
