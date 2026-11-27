@@ -2,6 +2,7 @@ package es.sintonia.inicio;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.view.View;
 
@@ -33,14 +34,17 @@ final class ThemePreview extends View {
     }
 
     private void palette(Canvas c,int w,int h,boolean light,boolean oled){
-        int bg=light?0xffe8e4db:oled?0xff000000:0xff252a2a;
+        int bg=light?0xffeae6df:oled?0xff000000:0xff101315;
         int rail=light?0xff343939:oled?0xff111313:0xff151919;
         int ink=light?0xff464b47:0xffd1d6d1;
         int soft=Design.mix(bg,ink,.35f);
-        int color=Design.mix(accent,light?0xff42645f:0xffbbdfd5,light?.14f:.72f);
+        int color=accent==Design.DEFAULT_ACCENT && !light?0xff79e2c6:
+                Design.mix(accent,light?0xff42645f:0xffbbdfd5,light?.14f:.72f);
         c.drawColor(bg);
-        float railW=w*.115f;
-        box(c,0,0,railW,h,0,rail);
+        float railW=w*.137f;
+        box(c,0,0,railW,h,h*.055f,rail);
+        int panel=Design.mix(bg,light?Color.WHITE:ink,light?.46f:.075f);
+        box(c,w*.153f,h*.045f,w*.646f,h*.955f,h*.05f,panel);
         float dot=Math.max(1,Math.min(h*.032f,railW*.16f));
         paint.setColor(0xffc9d2cc);
         for(int i=0;i<3;i++)c.drawCircle(railW*.5f,h*(.30f+i*.19f),dot,paint);
@@ -54,11 +58,11 @@ final class ThemePreview extends View {
         c.drawCircle(w*.28f,controlY,r,paint);
         c.drawCircle(w*.57f,controlY,r,paint);
         box(c,w*.36f,controlY-r*1.2f,w*.49f,controlY+r*1.2f,r*1.2f,color);
-        box(c,w*.71f,h*.1f,w*.716f,h*.9f,0,soft);
-        for(int i=0;i<3;i++){
-            float cy=h*(.22f+i*.24f);
-            box(c,w*.76f,cy,w*.815f,cy+h*.12f,h*.018f,i==0?color:soft);
-            box(c,w*.84f,cy+h*.035f,w*.94f,cy+h*.086f,h*.018f,soft);
+        for(int i=0;i<4;i++){
+            float cy=h*(.065f+i*.225f);
+            box(c,w*.665f,cy,w*.985f,cy+h*.20f,h*.035f,i==0?Design.mix(panel,color,.2f):panel);
+            box(c,w*.69f,cy+h*.045f,w*.74f,cy+h*.155f,h*.018f,i==0?color:soft);
+            box(c,w*.765f,cy+h*.073f,w*.94f,cy+h*.125f,h*.018f,soft);
         }
     }
 

@@ -31,7 +31,7 @@ final class Design {
         String mode = prefs.getString("theme", "Automático");
         light = mode.equals("Claro") || mode.equals("Automático") && automaticLight(context, prefs);
         boolean oled = mode.equals("OLED");
-        background = light ? 0xffeae6df : oled ? Color.BLACK : 0xff191c1d;
+        background = light ? 0xffeae6df : oled ? Color.BLACK : 0xff101315;
         rail = light ? 0xff282a2b : oled ? 0xff191c1c : 0xff0c0f10;
         surface = light ? 0xfff2eee8 : oled ? 0xff101212 : 0xff222626;
         raised = light ? 0xffdfdbd4 : 0xff303636;
@@ -54,7 +54,7 @@ final class Design {
         return automatic;
     }
     int tone(int color) {
-        if (color == DEFAULT_ACCENT) return light ? DEFAULT_ACCENT : 0xff8bcac2;
+        if (color == DEFAULT_ACCENT) return light ? DEFAULT_ACCENT : 0xff79e2c6;
         float[] hsv = new float[3];
         Color.colorToHSV(color,hsv);
         hsv[1] = Math.min(.64f,Math.max(.28f,hsv[1]));
@@ -73,6 +73,12 @@ final class Design {
         drawable.setCornerRadius(dp(radius));
         if(stroke != 0) drawable.setStroke(dp(1),stroke);
         return drawable;
+    }
+    GradientDrawable panel(int top, int bottom, int edge, int radius) {
+        GradientDrawable face = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{top, bottom});
+        face.setCornerRadius(dp(radius));
+        face.setStroke(dp(1), edge);
+        return face;
     }
     void touch(View view, int color, int stroke, int radius, Runnable action) {
         touch(view,shape(color,stroke,radius),shape(Color.WHITE,0,radius),action);
@@ -113,8 +119,8 @@ final class Design {
     FrameLayout transportControl(int resource,String label,boolean enabled,boolean main,int width,int height,Runnable action) {
         FrameLayout button=new FrameLayout(context);
         int base=mix(surface,background,prefs.getInt("glass",2)/3f);
-        int fill=enabled?(main?accent:mix(base,accent,light?.13f:.17f)):raised;
-        int ink=enabled?(main?onAccent():mix(primary,accent,.46f)):disabled;
+        int fill=enabled?(main?accent:mix(base,light?accent:Color.WHITE,light?.13f:.085f)):raised;
+        int ink=enabled?(main?onAccent():primary):disabled;
         int glyph=dp(Math.round(height*(main?.56f:.55f)));
         button.addView(icon(resource,ink),new FrameLayout.LayoutParams(glyph,glyph,Gravity.CENTER));
         int ripple=(ink & 0x00ffffff) | 0x44000000;

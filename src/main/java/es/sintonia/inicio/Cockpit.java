@@ -19,7 +19,9 @@ final class Cockpit {
     final MainActivity a;
     Design d;
     LinearLayout root,rail,body,content,railItems;
-    private ImageView wifiIcon, bluetoothIcon, selectedRailIcon;
+    private ImageView wifiIcon, bluetoothIcon;
+    private final ArrayList<ImageView> selectedRailIcons=new ArrayList<>(2);
+    private GradientDrawable selectedFill, selectedEdge;
     private int selectedRailAccent;
     TextView pageName;
     String page="Inicio";
@@ -27,7 +29,6 @@ final class Cockpit {
     private final int[] pageLabels={R.string.ui_home,R.string.radio_heading,R.string.ui_connect,R.string.ui_apps,R.string.ui_settings};
     private String pageLabel(){return a.getString(pageLabels[Arrays.asList(pages).indexOf(page)]);}
     private final int[] icons={R.drawable.ic_home,R.drawable.ic_tuner,R.drawable.ic_link,R.drawable.ic_apps,R.drawable.icon_settings};
-    private final ArrayList<View> nav=new ArrayList<>();
     private HomePanel home;
     private RadioPanel tuner;
     private ConnectionPanel connections;
@@ -41,8 +42,11 @@ final class Cockpit {
             v.setPadding(b.left,b.top,b.right,b.bottom);return i;
         });
         boolean compact=width()<760;
-        rail=d.box(true);rail.setGravity(Gravity.CENTER);rail.setBackgroundColor(d.rail);
-        int railWidth=d.dp(Math.max(62,Math.min(145,Math.round(width()*.118f))))+d.dp(1);
+        rail=d.box(true);
+        rail.setGravity(Gravity.CENTER);
+        rail.setBackground(d.shape(d.rail,Design.mix(d.rail,Color.WHITE,.07f),compact?15:24));
+        rail.setClipToOutline(true);
+        int railWidth=d.dp(Math.max(72,Math.min(184,Math.round(width()*.137f))));
         root.addView(rail,new LinearLayout.LayoutParams(railWidth,-1));
         body=d.box(true);
         root.addView(body,new LinearLayout.LayoutParams(0,-1,1));
@@ -91,68 +95,125 @@ final class Cockpit {
         if(transition && d.animate()){content.setAlpha(.65f);content.animate().alpha(1).setDuration(170).start();}
     }
     void renderRail(){
-        rail.removeAllViews();nav.clear();selectedRailIcon=null;
-        TextClock clock=new TextClock(a);clock.setTextColor(Color.WHITE);
-        clock.setGravity(Gravity.CENTER);clock.setSingleLine(true);
-        clock.setTextSize(android.text.format.DateFormat.is24HourFormat(a)?(width()<760?23:31):19);
-        clock.setTypeface(Typeface.create("sans-serif-medium",0));
-        rail.addView(clock,new LinearLayout.LayoutParams(-1,d.dp(height()<450?51:75)));
-        ScrollView scroll=new ScrollView(a);scroll.setVerticalScrollBarEnabled(false);scroll.setFillViewport(true);
+        rail.removeAllViews();
+        selectedRailIcons.clear();
+        selectedFill=null;
+        selectedEdge=null;
+        boolean shortRail=height()<450;
+        boolean narrow=width()<760;
+        int clockH=Math.max(44,Math.min(88,Math.round(height()*.142f)));
+        int footerH=Math.max(42,Math.min(86,Math.round(height()*.142f)));
+        int gap=shortRail?2:4;
+        int itemH=Math.max(48,Math.min(104,(height()-clockH-footerH)/pages.length-gap));
+        int accent=railAccent();
+        selectedRailAccent=d.accent;
+
+        TextClock clock=new TextClock(a);
+        clock.setTextColor(Color.WHITE);
+        clock.setGravity(Gravity.CENTER);
+        clock.setSingleLine(true);
+        boolean hours24=android.text.format.DateFormat.is24HourFormat(a);
+        clock.setTextSize(hours24?(narrow?23:30):(narrow?16:22));
+        clock.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
+        rail.addView(clock,new LinearLayout.LayoutParams(-1,d.dp(clockH)));
+        ScrollView scroll=new ScrollView(a);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setFillViewport(true);
         rail.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        addConnectivityFooter();
-        int inset=d.dp(width()<760?4:5);
-        railItems=d.box(true);railItems.setGravity(Gravity.CENTER_VERTICAL);
-        railItems.setPadding(inset,d.dp(5),0,d.dp(5));
+        addConnectivityFooter(footerH);
+        int inset=d.dp(narrow?4:7);
+        railItems=d.box(true);
+        railItems.setGravity(Gravity.CENTER_VERTICAL);
+        railItems.setPadding(inset,0,inset,0);
         scroll.addView(railItems);
         for(int i=0;i<pages.length;i++){
-            String section=pages[i];boolean active=page.equals(section);
+            String section=pages[i];
+            boolean active=page.equals(section);
+            boolean locked=a.restricted()&&(i==3||i==4);
             String title=i==2?a.projectionLabel():a.getString(pageLabels[i]);
-            int res=i==2 && title.equals("CarPlay")?R.drawable.icon_projection:i==2 && title.equals("Android Auto")?R.drawable.icon_android_auto:icons[i];
-            LinearLayout b=d.box(true);b.setGravity(Gravity.CENTER);boolean locked=a.restricted()&&(i==3||i==4);
-            b.setPadding(0,0,inset,0);
-            int c=locked?0xff929793:0xffe2e4e1;
-            ImageView icon=d.icon(res,active?d.accent:c);
-            if(active){selectedRailIcon=icon;selectedRailAccent=d.accent;}
-            FrameLayout box=new FrameLayout(a);box.addView(icon,new FrameLayout.LayoutParams(d.dp(height()<450?24:31),d.dp(height()<450?24:31),Gravity.CENTER));
-            if(i==2 && (a.projectionFailed() || a.vehicle.projectionKnown && a.vehicle.state>0 && a.vehicle.state!=5)){
-                View dot=new View(a);dot.setBackground(d.shape(a.projectionFailed()?0xffef6464:a.vehicle.state==1||a.vehicle.state==4?d.accent:0xff34c77b,0,8));
-                box.addView(dot,new FrameLayout.LayoutParams(d.dp(7),d.dp(7),Gravity.TOP|Gravity.RIGHT));
+            boolean dual=i==2 && title.equals(a.getString(R.string.main_connection));
+            int resource=i==2 && title.equals("CarPlay")?R.drawable.icon_projection:
+                    i==2 && title.equals("Android Auto")?R.drawable.icon_android_auto:icons[i];
+            int ink=locked?0xff929793:0xfff1f4f3;
+            int iconSize=shortRail?25:narrow?28:36;
+            int radius=shortRail?12:16;
+            FrameLayout tab=new FrameLayout(a);
+            tab.setClipToOutline(true);
+            GradientDrawable fill=d.shape(active?Design.mix(d.rail,accent,.16f):Color.TRANSPARENT,0,radius);
+            d.touch(tab,fill,d.shape(Color.WHITE,0,radius),()->navigate(section));
+            if(active){
+                selectedFill=fill;
+                selectedEdge=d.shape(accent,0,0);
+                View edge=new View(a);
+                edge.setBackground(selectedEdge);
+                tab.addView(edge,new FrameLayout.LayoutParams(d.dp(narrow?4:6),-1,Gravity.LEFT));
             }
-            b.addView(box,new LinearLayout.LayoutParams(d.dp(38),d.dp(height()<450?27:34)));
-            TextView t=d.text(title,width()<760?11:15,active?d.primary:c,active);t.setGravity(Gravity.CENTER);
-            if(active)t.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
-            b.addView(t,d.row(4));
-            d.touch(b,tabShape(active?d.background:Color.TRANSPARENT),tabShape(Color.WHITE),()->navigate(section));
-            b.setEnabled(!locked);b.setSelected(active);b.setContentDescription(i==2 && a.projectionFailed()?a.getString(R.string.ui_retry,title):title);
-            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,d.dp(Math.max(48,Math.min(80,(height()-(height()<450?98:143))/5-3))));p.bottomMargin=d.dp(3);
-            railItems.addView(b,p);nav.add(b);
+            LinearLayout label=d.box(true);
+            label.setGravity(Gravity.CENTER);
+            tab.addView(label,new FrameLayout.LayoutParams(-1,-1));
+            FrameLayout iconArea=new FrameLayout(a);
+            LinearLayout symbols=d.box(false);
+            symbols.setGravity(Gravity.CENTER);
+            iconArea.addView(symbols,new FrameLayout.LayoutParams(-1,-1));
+            addRailIcon(symbols,dual?R.drawable.icon_projection:resource,iconSize,active,ink,accent);
+            if(dual){
+                View separator=d.line(active?Color.WHITE:ink);
+                separator.setRotation(21);
+                LinearLayout.LayoutParams sep=new LinearLayout.LayoutParams(d.dp(1.5f),d.dp(iconSize*.52f));
+                sep.leftMargin=sep.rightMargin=d.dp(1);
+                symbols.addView(separator,sep);
+                addRailIcon(symbols,R.drawable.icon_android_auto,iconSize,active,ink,accent);
+            }
+            if(i==2 && (a.projectionFailed() || a.vehicle.projectionKnown && a.vehicle.state>0 && a.vehicle.state!=5)){
+                View dot=new View(a);dot.setBackground(d.shape(a.projectionFailed()?0xffef6464:a.vehicle.state==1||a.vehicle.state==4?accent:0xff34c77b,0,8));
+                iconArea.addView(dot,new FrameLayout.LayoutParams(d.dp(7),d.dp(7),Gravity.TOP|Gravity.RIGHT));
+            }
+            label.addView(iconArea,new LinearLayout.LayoutParams(d.dp(dual?iconSize*2+5:iconSize+4),d.dp(iconSize)));
+            TextView text=d.text(title,narrow?11:16,active?Color.WHITE:ink,active);
+            text.setGravity(Gravity.CENTER);
+            label.addView(text,d.row(shortRail?2:4));
+            tab.setEnabled(!locked);
+            tab.setSelected(active);
+            tab.setContentDescription(i==2 && a.projectionFailed()?a.getString(R.string.ui_retry,title):title);
+            LinearLayout.LayoutParams row=new LinearLayout.LayoutParams(-1,d.dp(itemH));
+            if(i>0)row.topMargin=d.dp(gap);
+            railItems.addView(tab,row);
         }
     }
-    private GradientDrawable tabShape(int fill){
-        GradientDrawable tab=d.shape(fill,0,0);
-        float r=d.dp(height()<450?11:15);
-        tab.setCornerRadii(new float[]{r,r,0,0,0,0,r,r});
-        return tab;
+
+    private int railAccent(){
+        // The rail stays dark even in day mode. Lift the day accent enough for the active icon.
+        return d.light?Design.mix(d.accent,Color.WHITE,.62f):d.accent;
     }
-    private void addConnectivityFooter(){
-        boolean compact=width()<760;
+
+    private void addRailIcon(LinearLayout group,int resource,int size,boolean active,int ink,int accent){
+        ImageView icon=d.icon(resource,active?accent:ink);
+        group.addView(icon,new LinearLayout.LayoutParams(d.dp(size),d.dp(size)));
+        if(active)selectedRailIcons.add(icon);
+    }
+
+    private void addConnectivityFooter(int height){
+        boolean compact=width()<760 || height<50;
         FrameLayout footer=new FrameLayout(a);
-        rail.addView(footer,new LinearLayout.LayoutParams(-1,d.dp(height()<450?38:52)));
+        rail.addView(footer,new LinearLayout.LayoutParams(-1,d.dp(height)));
+        int rim=Design.mix(d.rail,Color.WHITE,.20f);
+        FrameLayout.LayoutParams rule=new FrameLayout.LayoutParams(-1,d.dp(1),Gravity.TOP);
+        rule.leftMargin=rule.rightMargin=d.dp(compact?12:22);
+        footer.addView(d.line(rim),rule);
         LinearLayout capsule=d.box(false);
         capsule.setGravity(Gravity.CENTER);
-        int rim=Design.mix(d.rail,Color.WHITE,.19f);
-        capsule.setBackground(d.shape(Design.mix(d.rail,Color.WHITE,.045f),rim,24));
-        FrameLayout.LayoutParams bounds=new FrameLayout.LayoutParams(-1,d.dp(height()<450?29:34),Gravity.CENTER);
-        bounds.leftMargin=bounds.rightMargin=d.dp(compact?4:11);
+        capsule.setBackground(d.shape(Design.mix(d.rail,Color.WHITE,.035f),rim,24));
+        FrameLayout.LayoutParams bounds=new FrameLayout.LayoutParams(-1,d.dp(compact?29:40),Gravity.CENTER);
+        bounds.leftMargin=bounds.rightMargin=d.dp(compact?5:12);
         footer.addView(capsule,bounds);
 
-        int size=d.dp(compact?17:20);
+        int size=d.dp(compact?18:25);
         wifiIcon=d.icon(R.drawable.ic_wifi,Color.WHITE);
         bluetoothIcon=d.icon(R.drawable.ic_bt,Color.WHITE);
         wifiIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         bluetoothIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         capsule.addView(wifiIcon,new LinearLayout.LayoutParams(size,size));
-        LinearLayout.LayoutParams divider=new LinearLayout.LayoutParams(d.dp(1),d.dp(14));
+        LinearLayout.LayoutParams divider=new LinearLayout.LayoutParams(d.dp(1),d.dp(compact?14:18));
         divider.leftMargin=divider.rightMargin=d.dp(compact?3:8);
         capsule.addView(d.line(rim),divider);
         capsule.addView(bluetoothIcon,new LinearLayout.LayoutParams(size,size));
@@ -175,13 +236,16 @@ final class Cockpit {
     private void setStatus(ImageView icon,int resource,String label,boolean on){
         if(android.text.TextUtils.equals(label,icon.getContentDescription()))return;
         icon.setImageResource(resource);
-        icon.setImageTintList(android.content.res.ColorStateList.valueOf(on?0xffbbdfd3:0xffa3aaa6));
+        icon.setImageTintList(android.content.res.ColorStateList.valueOf(on?0xff85e6d1:0xffa3aaa6));
         icon.setContentDescription(label);
     }
     void updateMedia(){updateMedia(a.now());}
     void updateMedia(Now snapshot){
-        if(selectedRailIcon!=null && selectedRailAccent!=d.accent){
-            selectedRailIcon.setImageTintList(ColorStateList.valueOf(d.accent));
+        if(selectedFill!=null && selectedRailAccent!=d.accent){
+            int accent=railAccent();
+            selectedFill.setColor(Design.mix(d.rail,accent,.16f));
+            selectedEdge.setColor(accent);
+            for(ImageView icon:selectedRailIcons)icon.setImageTintList(ColorStateList.valueOf(accent));
             selectedRailAccent=d.accent;
         }
         if(home!=null){home.update(snapshot);return;}
