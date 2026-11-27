@@ -44,8 +44,7 @@ final class Cockpit {
         boolean compact=width()<760;
         rail=d.box(true);
         rail.setGravity(Gravity.CENTER);
-        rail.setBackground(d.shape(d.rail,Design.mix(d.rail,Color.WHITE,.07f),compact?15:24));
-        rail.setClipToOutline(true);
+        rail.setBackgroundColor(d.rail);
         int railWidth=d.dp(Math.max(72,Math.min(184,Math.round(width()*.137f))));
         root.addView(rail,new LinearLayout.LayoutParams(railWidth,-1));
         body=d.box(true);

@@ -42,7 +42,8 @@ final class ThemePreview extends View {
                 Design.mix(accent,light?0xff42645f:0xffbbdfd5,light?.14f:.72f);
         c.drawColor(bg);
         float railW=w*.137f;
-        box(c,0,0,railW,h,h*.055f,rail);
+        paint.setColor(rail);
+        c.drawRect(0,0,railW,h,paint);
         int panel=Design.mix(bg,light?Color.WHITE:ink,light?.46f:.075f);
         box(c,w*.153f,h*.045f,w*.646f,h*.955f,h*.05f,panel);
         float dot=Math.max(1,Math.min(h*.032f,railW*.16f));
