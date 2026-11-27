@@ -1,6 +1,6 @@
 # Preparar la JIUYIN para DialLane
 
-En el coche solo tienes que instalar **DialLane-14.6.2.apk**. El programa de inventario se ejecuta en el ordenador. DialLane y el inventario funcionan con la radio desconectada de Internet. La activación de fábrica del receptor de CarPlay se comprueba al recibir el equipo. CarPlay inalámbrico necesita mantener disponibles el Wi-Fi y el Bluetooth para el enlace con el iPhone.
+En el coche solo tienes que instalar **DialLane-14.6.3.apk**. El programa de inventario se ejecuta en el ordenador. DialLane y el inventario funcionan con la radio desconectada de Internet. La activación de fábrica del receptor de CarPlay se comprueba al recibir el equipo. CarPlay inalámbrico necesita mantener disponibles el Wi-Fi y el Bluetooth para el enlace con el iPhone.
 
 ## Al recibir la unidad
 

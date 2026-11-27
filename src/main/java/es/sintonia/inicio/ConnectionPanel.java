@@ -4,8 +4,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.Gravity;
 import android.view.View;
@@ -63,22 +61,21 @@ final class ConnectionPanel extends ScrollView {
                 if(stack)p.topMargin=d.dp(gap);
                 else p.leftMargin=d.dp(gap);
             }
-            pair.addView(card(apple,cardWidth,small || stack),p);
+            pair.addView(card(apple,cardWidth,cardHeight,small || stack),p);
         }
         panel.addView(statusRow(small),d.row(small?12:18));
         updateStatus();
     }
 
-    private LinearLayout card(boolean apple,int width,boolean compact){
+    private FrameLayout card(boolean apple,int width,int height,boolean compact){
         String name=apple?"CarPlay":"Android Auto";
         String app=apple?carPlayApp:androidApp;
         String action=app==null?host.getString(R.string.ui_choose_receiver):host.getString(R.string.ui_open_app,app);
-        int ink=d.light?0xfffbfcf6:0xffe2eae6;
-        int tint=apple?0xffb2e7ba:0xffb5d9f3;
-        int dark=apple?(d.light?0xff102925:0xff0e1b18):(d.light?0xff132535:0xff101922);
-        int edge=apple?(d.light?0xff325d48:0xff203e32):(d.light?0xff315575:0xff213448);
-        LinearLayout card=d.box(true);
-        card.setBackground(d.shape(dark,0,18));
+        int base=apple?0xff1b1825:0xff102124;
+        int ink=0xfff5f4f1;
+        int secondary=apple?0xffded5df:0xffcddedc;
+        FrameLayout card=new FrameLayout(host);
+        card.setBackground(d.shape(base,0,18));
         card.setClipToOutline(true);
         card.setForeground(new RippleDrawable(ColorStateList.valueOf(0x44d8f1ea),null,
                 d.shape(Color.WHITE,0,18)));
@@ -94,59 +91,56 @@ final class ConnectionPanel extends ScrollView {
             }
         });
 
+        ImageView wallpaper=d.icon(apple?R.drawable.wallpaper_carplay:R.drawable.wallpaper_android_auto);
+        wallpaper.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        card.addView(wallpaper,new FrameLayout.LayoutParams(-1,-1));
+
         int inset=compact?16:24;
-        LinearLayout hero=d.box(true);
-        hero.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        card.addView(hero,new LinearLayout.LayoutParams(-1,0,1));
-        GradientDrawable surface=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{edge,dark,dark});
-        GradientDrawable corner=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Design.mix(dark,edge,.65f),dark & 0x00ffffff});
-        corner.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        corner.setGradientCenter(1f,1f);
-        corner.setGradientRadius(d.dp(width*.62f));
-        hero.setBackground(new LayerDrawable(new Drawable[]{surface,corner}));
+        ImageView scene=d.icon(apple?R.drawable.preview_carplay:R.drawable.preview_android_auto);
+        int sceneWidth=apple?Math.min(Math.round(width*.77f),300):Math.min(Math.round(width*.34f),132);
+        int sceneHeight=Math.min(Math.round(height*.53f),Math.round(sceneWidth*(apple?.56f:.62f)));
+        FrameLayout.LayoutParams art=new FrameLayout.LayoutParams(d.dp(sceneWidth),d.dp(sceneHeight),
+                Gravity.TOP|(apple?Gravity.CENTER_HORIZONTAL:Gravity.RIGHT));
+        art.topMargin=d.dp(Math.round(height*(apple?.09f:.12f)));
+        if(!apple)art.rightMargin=d.dp(inset);
+        scene.setAlpha(d.light?.98f:.91f);
+        card.addView(scene,art);
 
-        int size=compact?44:64;
-        FrameLayout illustration=new FrameLayout(host);
-        hero.addView(illustration,new LinearLayout.LayoutParams(-1,0,1));
-        ImageView preview=d.icon(apple?R.drawable.preview_carplay:R.drawable.preview_android_auto);
-        FrameLayout.LayoutParams scene=new FrameLayout.LayoutParams(-1,-1);
-        scene.setMargins(d.dp(inset+size+(compact?6:10)),d.dp(compact?8:14),
-                d.dp(compact?10:16),d.dp(compact?3:6));
-        preview.setAlpha(d.light?.97f:.88f);
-        illustration.addView(preview,scene);
+        View shade=new View(host);
+        int low=base & 0x00ffffff;
+        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{low,low|(d.light?0x10000000:0x21000000),low|0xef000000,base}));
+        shade.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        card.addView(shade,new FrameLayout.LayoutParams(-1,-1));
 
-        ImageView mark=d.icon(apple?R.drawable.icon_carplay:R.drawable.icon_android_auto);
-        FrameLayout.LayoutParams logo=new FrameLayout.LayoutParams(d.dp(size),d.dp(size),Gravity.TOP|Gravity.LEFT);
-        logo.leftMargin=d.dp(inset);
-        logo.topMargin=d.dp(inset);
-        illustration.addView(mark,logo);
+        LinearLayout identity=d.box(false);
+        identity.setGravity(Gravity.CENTER_VERTICAL);
+        identity.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        FrameLayout.LayoutParams caption=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);
+        caption.setMargins(d.dp(inset),0,d.dp(inset),d.dp(compact?15:22));
+        card.addView(identity,caption);
+        int size=d.dp(compact?35:46);
+        identity.addView(d.icon(apple?R.drawable.icon_carplay:R.drawable.icon_android_auto),
+                new LinearLayout.LayoutParams(size,size));
 
-        TextView title=d.text(name,compact?27:37,ink,true);
+        LinearLayout labels=d.box(true);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+        lp.setMargins(d.dp(compact?9:13),0,d.dp(compact?5:10),0);
+        identity.addView(labels,lp);
+        TextView title=d.text(name,compact?(width<260?21:24):33,ink,true);
         title.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
         title.setLetterSpacing(-.028f);
-        LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);
-        tp.setMargins(d.dp(inset),0,d.dp(inset),d.dp(compact?12:19));
-        hero.addView(title,tp);
+        title.setSingleLine(false);
+        title.setMaxLines(2);
+        labels.addView(title,new LinearLayout.LayoutParams(-1,-2));
+        labels.addView(d.text(action,compact?13:16,secondary,false),d.row(compact?2:4));
 
-        card.addView(d.line(Design.mix(dark,tint,.28f)),new LinearLayout.LayoutParams(-1,d.dp(1)));
-        LinearLayout command=d.box(false);
-        command.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        command.setGravity(Gravity.CENTER_VERTICAL);
-        d.pad(command,inset,0);
-        command.setBackgroundColor(Design.mix(dark,Color.BLACK,.10f));
-        card.addView(command,new LinearLayout.LayoutParams(-1,d.dp(compact?49:61)));
-        TextView label=d.text(action,compact?15:18,ink,true);
-        command.addView(label,new LinearLayout.LayoutParams(0,-2,1));
         FrameLayout arrow=new FrameLayout(host);
-        arrow.setBackground(d.shape(Design.mix(dark,tint,.13f),0,18));
-        arrow.addView(d.icon(R.drawable.icon_chevron,tint),
-                new FrameLayout.LayoutParams(d.dp(21),d.dp(21),Gravity.CENTER));
-        int side=d.dp(compact?30:36);
-        LinearLayout.LayoutParams arrowBox=new LinearLayout.LayoutParams(side,side);
-        arrowBox.leftMargin=d.dp(6);
-        command.addView(arrow,arrowBox);
+        arrow.setBackground(d.shape(0x13ffffff,0x40ffffff,24));
+        int glyph=d.dp(compact?16:21);
+        arrow.addView(d.icon(R.drawable.icon_chevron,ink),new FrameLayout.LayoutParams(glyph,glyph,Gravity.CENTER));
+        int side=d.dp(compact?29:37);
+        identity.addView(arrow,new LinearLayout.LayoutParams(side,side));
         return card;
     }
 
