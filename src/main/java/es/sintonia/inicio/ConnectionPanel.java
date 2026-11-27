@@ -95,7 +95,7 @@ final class ConnectionPanel extends ScrollView {
         });
 
         int inset=compact?16:24;
-        FrameLayout hero=new FrameLayout(host);
+        LinearLayout hero=d.box(true);
         hero.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         card.addView(hero,new LinearLayout.LayoutParams(-1,0,1));
         GradientDrawable surface=new GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -108,16 +108,25 @@ final class ConnectionPanel extends ScrollView {
         hero.setBackground(new LayerDrawable(new Drawable[]{surface,corner}));
 
         int size=compact?44:64;
+        FrameLayout illustration=new FrameLayout(host);
+        hero.addView(illustration,new LinearLayout.LayoutParams(-1,0,1));
+        ImageView preview=d.icon(apple?R.drawable.preview_carplay:R.drawable.preview_android_auto);
+        FrameLayout.LayoutParams scene=new FrameLayout.LayoutParams(-1,-1);
+        scene.setMargins(d.dp(inset+size+(compact?6:10)),d.dp(compact?8:14),
+                d.dp(compact?10:16),d.dp(compact?3:6));
+        preview.setAlpha(d.light?.97f:.88f);
+        illustration.addView(preview,scene);
+
         ImageView mark=d.icon(apple?R.drawable.icon_carplay:R.drawable.icon_android_auto);
         FrameLayout.LayoutParams logo=new FrameLayout.LayoutParams(d.dp(size),d.dp(size),Gravity.TOP|Gravity.LEFT);
         logo.leftMargin=d.dp(inset);
         logo.topMargin=d.dp(inset);
-        hero.addView(mark,logo);
+        illustration.addView(mark,logo);
 
         TextView title=d.text(name,compact?27:37,ink,true);
         title.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));
         title.setLetterSpacing(-.028f);
-        FrameLayout.LayoutParams tp=new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM);
+        LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);
         tp.setMargins(d.dp(inset),0,d.dp(inset),d.dp(compact?12:19));
         hero.addView(title,tp);
 

@@ -2,7 +2,7 @@
 
 Lleva tus emisoras favoritas a la pantalla de inicio de la radio Android del coche. Toca una presintonía para escuchar la FM por antena, abre el navegador del móvil desde Conexión o busca una aplicación desde la misma barra lateral. El directorio y los logos van en el APK y funcionan sin Internet.
 
-**[Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/download/v14.6.1/DialLane-14.6.1.apk)** · [Notas de la versión](https://github.com/LucasLG92/DialLane/releases/tag/v14.6.1) · [English](README.md)
+**[Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/download/v14.6.2/DialLane-14.6.2.apk)** · [Notas de la versión](https://github.com/LucasLG92/DialLane/releases/tag/v14.6.2) · [English](README.md)
 
 ## Inicio
 
@@ -34,7 +34,7 @@ Ten CarPlay y Android Auto a mano. Vincula cada acceso al receptor que ya lleva 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/es/night/connection.png">
-  <img src="docs/screenshots/es/day/connection.png" alt="Accesos a los receptores de CarPlay y Android Auto">
+  <img src="docs/screenshots/es/day/connection.png" alt="Tarjetas de Conexión con la cuadrícula de CarPlay y el mapa y el reproductor de Android Auto">
 </picture>
 
 [Día](docs/screenshots/es/day/connection.png) · [Noche](docs/screenshots/es/night/connection.png)
@@ -63,7 +63,7 @@ Elige el tema claro para el día, oscuro u OLED para la noche, o programa a qué
 
 ## Instala DialLane en el coche
 
-1. Descarga el APK firmado y ábrelo con el gestor de archivos de la radio. Desde un ordenador también puedes instalarlo con `adb install -r DialLane-14.6.1.apk`.
+1. Descarga el APK firmado y ábrelo con el gestor de archivos de la radio. Desde un ordenador también puedes instalarlo con `adb install -r DialLane-14.6.2.apk`.
 2. Con el coche aparcado, abre DialLane desde tu pantalla de inicio habitual. Prueba la FM y una presintonía. En **Conexión**, elige el receptor de CarPlay o Android Auto. En **Ajustes → Audio**, puedes vincular el ecualizador de fábrica.
 3. Cuando hayas comprobado el sonido, los mandos del volante y la cámara de marcha atrás, elige DialLane como aplicación de inicio predeterminada en los ajustes de Android.
 
