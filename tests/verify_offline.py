@@ -64,8 +64,11 @@ def verify(apk, sdk):
                 raise ValueError(f"Invalid station image: {art}")
             credits[art] = digest
         expected_paths = {"assets/logos/" + art + ".webp" for art in credits}
-        if expected_paths != {path for path in files if path.startswith("assets/logos/")}:
+        logo_paths = [path for path in files if path.startswith("assets/logos/")]
+        if expected_paths != set(logo_paths) or len(logo_paths) != len(expected_paths):
             raise ValueError("The shipped images and their credits differ")
+        if len(set(credits.values())) != len(credits):
+            raise ValueError("Multiple artwork IDs contain the same WebP")
         overlays = {(art, name, region): logo for art, name, region, logo in table("espana-art.tsv")}
         international = table("international.tsv")
         rbds = table("rbds.tsv")
@@ -119,6 +122,10 @@ def verify(apk, sdk):
             covered[country] += 1
     if not {("GB", "Q795585"), ("US", "Q761627")}.issubset(with_logo):
         raise ValueError("Expected the bundled BBC Radio 1 and KEXP logos")
+    knews = {qid: art for country, qid, name, aliases, art in international
+             if country == "US" and qid in {"Q67188816", "Q14682666"}}
+    if len(knews) != 2 or len(set(knews.values())) != 1 or not all(knews.values()):
+        raise ValueError("KNWQ and KNWZ must share the same K-NEWS logo")
     assignments = {}
     for country, code, qid in rbds:
         if country != "US" or (country, qid) not in identities or not re.fullmatch(r"[A-F0-9]{4}", code) or code in assignments:

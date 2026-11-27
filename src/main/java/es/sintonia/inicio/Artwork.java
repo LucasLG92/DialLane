@@ -9,8 +9,11 @@ import android.util.LruCache;
 import java.io.*;
 import java.security.MessageDigest;
 import java.util.concurrent.*;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
 
 final class Artwork {
     private final Context context;
@@ -21,14 +24,37 @@ final class Artwork {
         protected int sizeOf(String k,Bitmap b){return b.getByteCount();}
     };
     private final HashSet<String> requested=new HashSet<>();
+    private final HashSet<String> unavailable = new HashSet<>();
+    private Map<String, File> localLogos = Collections.emptyMap();
     private boolean closed;
     Artwork(Context c,Runnable cb){context=c;update=cb;}
     interface CatalogueReady { void onReady(StationDirectory stations); }
     void loadCatalogue(CatalogueReady callback) {
         worker.execute(() -> {
             StationDirectory stations = StationDirectory.get(context);
-            main.post(() -> { if (!closed) callback.onReady(stations); });
+            Map<String, File> overrides = findLocalLogos();
+            main.post(() -> {
+                if (closed) return;
+                localLogos = overrides;
+                callback.onReady(stations);
+            });
         });
+    }
+
+    private Map<String, File> findLocalLogos() {
+        Map<String, File> overrides = new HashMap<>();
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external == null) return overrides;
+            File[] files = new File(external, "station-logos").listFiles((dir, name) -> name.endsWith(".webp"));
+            if (files != null) {
+                for (File file : files) {
+                    String name = file.getName();
+                    overrides.put(name.substring(0, name.length() - 5), file);
+                }
+            }
+        } catch (SecurityException ignored) {}
+        return overrides;
     }
     interface CreditReady { void show(String text); }
 
@@ -77,14 +103,15 @@ final class Artwork {
 
     private Bitmap requestImage(String key,ImageTask task){
         Bitmap cached=cache.get(key);
-        if(cached!=null || closed || !requested.add(key))return cached;
+        if(cached!=null || closed || unavailable.contains(key) || !requested.add(key))return cached;
         worker.execute(()->{
             Bitmap image=null;
             try{image=task.read();}catch(IOException|RuntimeException ignored){}
             Bitmap result=image;
             main.post(()->{
-                if(!closed && result!=null && requested.remove(key)){
-                    cache.put(key,result);
+                if(!closed && requested.remove(key)){
+                    if (result == null) unavailable.add(key);
+                    else cache.put(key,result);
                     update.run();
                 }
             });
@@ -101,28 +128,19 @@ final class Artwork {
     }
     Bitmap logo(StationDirectory.Entry entry){
         if(entry==null)return null;
-        // Regional editions can share a logo ID but have different initials.
-        String key="catalog:"+entry.logo+":"+entry.bundledArt+":"+entry.name;
-        return requestImage(key,()->{
-            try{
-                File external=context.getExternalFilesDir(null);
-                if(external!=null){
-                    File folder=new File(external,"station-logos");
-                    File file=new File(folder,entry.logo+".webp");
-                    if(file.isFile()){
-                        Bitmap local=decode(()->new FileInputStream(file),true);
-                        if(local!=null)return local;
-                    }
-                }
-            }catch(IOException|RuntimeException ignored){}
-            if (!entry.bundledArt.isEmpty()) {
-                try {
-                    Bitmap bundled = decode(() -> context.getAssets().open("logos/" + entry.bundledArt + ".webp"), true);
-                    if (bundled != null) return bundled;
-                } catch (IOException ignored) {}
-            }
-            return monogram(entry);
-        });
+        File override = localLogos.get(entry.logo);
+        if (override != null) {
+            String key = "local:" + entry.logo;
+            if (!unavailable.contains(key))
+                return requestImage(key, () -> decode(() -> new FileInputStream(override), true));
+        }
+        if (!entry.bundledArt.isEmpty()) {
+            String key = "catalog:" + entry.bundledArt;
+            if (!unavailable.contains(key))
+                return requestImage(key, () -> decode(() -> context.getAssets().open("logos/" + entry.bundledArt + ".webp"), true));
+        }
+        // Some regional editions share their local file ID but have different initials.
+        return requestImage("initials:" + entry.logo + ":" + entry.name, () -> monogram(entry));
     }
 
     private static final int[] TILE_COLORS={
@@ -164,7 +182,7 @@ final class Artwork {
     }
     void remember(Station station,Bitmap bitmap){
         if(bitmap==null || closed)return;
-        File f=file(station);requested.remove(f.getName());cache.put(f.getName(),bitmap);
+        File f=file(station);requested.remove(f.getName());unavailable.remove(f.getName());cache.put(f.getName(),bitmap);
         worker.execute(()->{
             int max=Math.max(bitmap.getWidth(),bitmap.getHeight());
             Bitmap small=max>192?Bitmap.createScaledBitmap(bitmap,Math.max(1,bitmap.getWidth()*192/max),
@@ -176,7 +194,7 @@ final class Artwork {
             catch(IOException e){if(stream!=null)output.failWrite(stream);}
         });
     }
-    void forget(Station s){File f=file(s);cache.remove(f.getName());requested.remove(f.getName());worker.execute(()->new android.util.AtomicFile(f).delete());}
+    void forget(Station s){File f=file(s);cache.remove(f.getName());requested.remove(f.getName());unavailable.remove(f.getName());worker.execute(()->new android.util.AtomicFile(f).delete());}
     static int accent(Bitmap b,int fallback){
         if(b==null || b.isRecycled() || (Build.VERSION.SDK_INT>=26 && b.getConfig()==Bitmap.Config.HARDWARE))return fallback;
         int[] bins=new int[24],colors=new int[24];

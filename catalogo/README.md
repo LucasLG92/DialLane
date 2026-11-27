@@ -38,9 +38,13 @@ The international snapshot uses Wikidata radio-station and network entities, cou
 
 The five international TSV fields are ISO country code, Wikidata QID, station name, search aliases and packaged image ID (empty when unavailable). Spanish rows retain separate branded images for stations that share a legacy local artwork ID. Their ID, station name and region point to the image collection through [espana-art.tsv](../src/main/assets/espana-art.tsv). Wikimedia Commons filenames were matched through Wikidata logo statements, logo images used by a station’s Wikipedia page, or country-specific Commons radio-logo categories with a unique station-name match. Confirmed older logos with a recorded end date were excluded. Availability varies by station and country.
 
+Stations with the same artwork use one WebP in the APK and one decoded image in the launcher cache. For example, US stations KNWQ and KNWZ share the K-NEWS tile that shows both frequencies. Separate local or frequency-specific designs keep their own file.
+
 The APK contains 160 × 160 WebP tiles. Source images were cropped to visible bounds, resized and padded for display. Each image retains the license or public-domain designation recorded for its source. The artwork credit table contains the image ID, filename, credited creator, license, license URL, source file page, WebP SHA-256 and station QIDs. The build checks all image hashes before packaging. Broadcaster trademarks belong to their respective owners. [Individual credits](../src/main/assets/artwork.tsv) · [Commons reuse guidance](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)
 
 Los nombres, países e indicativos internacionales proceden de Wikidata. Las fichas identifican emisoras de distintas bandas, ediciones regionales y algunos nombres históricos. Para resolver nombres repetidos, selecciona el país en el directorio. La recepción local y las frecuencias las comunica el sintonizador. En la tabla de cobertura, la primera cifra cuenta fichas y la segunda cuenta las que llevan un logo incluido en el APK. Varias fichas pueden compartir imagen. [Cobertura](coverage.tsv)
+
+Las emisoras que tienen el mismo logo comparten un WebP en el APK y una imagen en la caché del launcher. Por ejemplo, KNWQ y KNWZ comparten el logo de K-NEWS que lleva las dos frecuencias. Las variantes con un nombre local o una frecuencia propia conservan su diseño.
 
 Los WebP de 160 × 160 píxeles se recortaron, redimensionaron y centraron. Cada archivo conserva la licencia o designación de dominio público de su fuente. Puedes consultar autor, licencia y origen desde el icono de información de la ficha. [Créditos por archivo](../src/main/assets/artwork.tsv)
 

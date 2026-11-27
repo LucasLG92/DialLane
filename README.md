@@ -8,7 +8,7 @@ DialLane is an offline home screen for Android car head units. Tune FM through t
 
 ## Install in your car
 
-1. Download **DialLane-14.4.apk** from Releases. Open it with the head unit’s file manager, or install it from a computer with `adb install -r DialLane-14.4.apk`. On units with Wireless debugging, ADB works over the same local Wi-Fi network.
+1. Download **DialLane-14.4.1.apk** from Releases. Open it with the head unit’s file manager, or install it from a computer with `adb install -r DialLane-14.4.1.apk`. On units with Wireless debugging, ADB works over the same local Wi-Fi network.
 2. Launch **DialLane** from the existing home screen. Park the car and open **Radio**. Try tuning, switching stations and saving a favorite with the star.
 3. Open **Connection** to link the manufacturer’s CarPlay or Android Auto receiver. You can link the factory equalizer from **Settings → Audio**.
 4. Once you have checked sound, steering-wheel controls and the reversing camera, select DialLane as the default home app in Android settings. You can choose the factory launcher again from the same menu.
@@ -17,7 +17,7 @@ DialLane is an offline home screen for Android car head units. Tune FM through t
 
 DialLane asks the factory tuner to handle reception. With a supported hardware seek command, **Next** searches ahead for a signal the tuner accepts. With a published station list, **Next** selects the next tunable entry. A private vendor tuner may require opening the factory radio app. CarPlay, Android Auto and DSP functions use compatible apps installed on the unit.
 
-Open **Radio → Radio options → Station directory** to search 22,121 entries by name or country. The APK contains 2,691 distinct station logos covering 2,863 entries. The remaining entries use initials. For recognized stations with packaged artwork, FM displays the station logo even when the receiver supplies a generic image. Tap the information icon beside an image for its source and license. DialLane works without the Android internet permission. [Coverage by country](catalogo/coverage.tsv)
+Open **Radio → Radio options → Station directory** to search 22,121 entries by name or country. The APK contains 2,690 shared and station-specific logos covering 2,863 entries. The remaining entries use initials. For recognized stations with packaged artwork, FM displays the station logo even when the receiver supplies a generic image. Tap the information icon beside an image for its source and license. DialLane works without the Android internet permission. [Coverage by country](catalogo/coverage.tsv)
 
 ## Build and test
 

@@ -9,6 +9,8 @@ from pathlib import Path
 def unpack(packs, destination):
     with (destination / "artwork.tsv").open(encoding="utf-8", newline="") as f:
         expected = {row[0] + ".webp": row[6] for row in csv.reader(f, delimiter="\t")}
+    if len(expected) != len(set(expected.values())):
+        raise ValueError("Identical WebP files must share one credited artwork ID")
     output = destination / "logos"
     output.mkdir()
     for pack in sorted(packs.glob("*.zip")):

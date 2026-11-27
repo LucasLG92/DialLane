@@ -8,7 +8,7 @@ DialLane es una pantalla de inicio sin conexión para radios Android de coche. P
 
 ## Instalar en el coche
 
-1. Descarga **DialLane-14.4.apk** de las versiones publicadas. Ábrelo con el gestor de archivos de la radio o instálalo desde el ordenador con `adb install -r DialLane-14.4.apk`. Si la unidad admite depuración inalámbrica, basta con conectar ambos a la misma red Wi-Fi local.
+1. Descarga **DialLane-14.4.1.apk** de las versiones publicadas. Ábrelo con el gestor de archivos de la radio o instálalo desde el ordenador con `adb install -r DialLane-14.4.1.apk`. Si la unidad admite depuración inalámbrica, basta con conectar ambos a la misma red Wi-Fi local.
 2. Abre **DialLane** desde el inicio de fábrica. Con el coche aparcado, entra en **Radio**, sintoniza una emisora, prueba las flechas y toca la estrella para guardarla.
 3. En **Conexión**, vincula el receptor de CarPlay o Android Auto de la unidad. Desde **Ajustes → Audio** puedes vincular el ecualizador de fábrica.
 4. Cuando hayas comprobado el sonido, los mandos del volante y la cámara de marcha atrás, puedes elegir DialLane como pantalla de inicio predeterminada en Android. En ese mismo menú puedes volver al launcher de fábrica.
@@ -17,7 +17,7 @@ DialLane es una pantalla de inicio sin conexión para radios Android de coche. P
 
 La recepción depende del sintonizador del coche. Si admite búsqueda por antena, **Siguiente** avanza hasta una señal que el equipo considera suficiente. Si publica una lista de emisoras, la flecha sintoniza la siguiente disponible. Algunos fabricantes reservan el sintonizador a su aplicación. CarPlay, Android Auto y el DSP también utilizan aplicaciones compatibles instaladas en la unidad.
 
-En **Radio → Opciones de radio → Directorio de emisoras** puedes buscar entre 22.121 fichas por nombre o país. El APK incorpora 2.691 imágenes distintas que cubren 2.863 fichas. Las demás muestran sus iniciales. Si la emisora tiene un logo incluido, la FM lo muestra incluso cuando el sintonizador entrega una imagen genérica. Toca el icono de información junto al logo para ver el origen y la licencia. DialLane funciona sin permiso de Internet. [Cobertura por país](catalogo/coverage.tsv)
+En **Radio → Opciones de radio → Directorio de emisoras** puedes buscar entre 22.121 fichas por nombre o país. El APK incorpora 2.690 archivos de imagen que cubren 2.863 fichas. Las demás muestran sus iniciales. Si la emisora tiene un logo incluido, la FM lo muestra incluso cuando el sintonizador entrega una imagen genérica. Toca el icono de información junto al logo para ver el origen y la licencia. DialLane funciona sin permiso de Internet. [Cobertura por país](catalogo/coverage.tsv)
 
 ## Compilar y probar
 
