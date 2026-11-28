@@ -36,7 +36,8 @@ final class Cockpit {
     Cockpit(MainActivity host){a=host;}
     void build(){
         d=new Design(a,a.prefs());
-        root=d.box(false);root.setBackgroundColor(d.background);
+        root=new PanelSwipeLayout(a,true,a::openQuickSettings);
+        root.setOrientation(LinearLayout.HORIZONTAL);root.setBackgroundColor(d.background);
         if(android.os.Build.VERSION.SDK_INT>=30)root.setOnApplyWindowInsetsListener((v,i)->{
             android.graphics.Insets b=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
             v.setPadding(b.left,b.top,b.right,b.bottom);return i;
@@ -206,6 +207,9 @@ final class Cockpit {
         FrameLayout.LayoutParams bounds=new FrameLayout.LayoutParams(-1,d.dp(compact?29:40),Gravity.CENTER);
         bounds.leftMargin=bounds.rightMargin=d.dp(compact?5:12);
         footer.addView(capsule,bounds);
+        footer.setOnClickListener(v->a.openQuickSettings());
+        footer.setFocusable(true);
+        footer.setContentDescription(a.getString(R.string.quick_title));
 
         int size=d.dp(compact?18:25);
         wifiIcon=d.icon(R.drawable.ic_wifi,Color.WHITE);

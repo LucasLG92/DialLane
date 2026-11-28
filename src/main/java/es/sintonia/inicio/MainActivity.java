@@ -80,6 +80,7 @@ public final class MainActivity extends Activity {
     AppGrid grid;
     DeviceState device;
     Vehicle vehicle;
+    private QuickSettings quickSettings;
     Favorites favs;
     private AudioManager audio;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -113,6 +114,7 @@ public final class MainActivity extends Activity {
             if("radio-web".equals(shortcuts.getString("lastSource","")))editor.remove("lastSource");
             editor.apply();
         }
+        QuickSettings.restoreWindow(this,getWindow());
         audio=getSystemService(AudioManager.class);setVolumeControlStream(AudioManager.STREAM_MUSIC);
         if(Build.VERSION.SDK_INT>=30)getWindow().setDecorFitsSystemWindows(false);
         else getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -149,6 +151,7 @@ public final class MainActivity extends Activity {
         clockChanged();statusChanged();queueRefresh();
     }
     @Override protected void onStop(){
+        if(quickSettings!=null)quickSettings.dismiss();
         visible=false;hiddenAt=SystemClock.elapsedRealtime();persistVolume();cancelTune();
         main.removeCallbacks(restore);main.removeCallbacks(refresh);
         ui.pause();sessions.stop();radio.disconnect();device.stop();vehicle.stop();super.onStop();
@@ -167,16 +170,28 @@ public final class MainActivity extends Activity {
     SharedPreferences prefs(){return shortcuts;}
     boolean restricted(){return vehicle.restrictionKnown && vehicle.restricted;}
     void track(android.app.Dialog panel){
+        QuickSettings.restoreWindow(this,panel.getWindow());
         dialogs.add(panel);
-        panel.setOnDismissListener(ignored->dialogs.remove(panel));
+        panel.setOnDismissListener(ignored->{
+            dialogs.remove(panel);
+            if(quickSettings==panel)quickSettings=null;
+        });
     }
     AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,ui!=null&&ui.d!=null&&ui.d.light?
         android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert){
             @Override public AlertDialog create(){AlertDialog panel=super.create();track(panel);return panel;}
         };}
     private void queueRefresh(){if(visible){main.removeCallbacks(refresh);main.post(refresh);}}
+    void openQuickSettings(){
+        if(restricted()){message(getString(R.string.ui_parked));return;}
+        if(quickSettings!=null && quickSettings.isShowing())return;
+        quickSettings=new QuickSettings(this,ui.d);
+        track(quickSettings);
+        quickSettings.show();
+    }
     void statusChanged(){
         if(visible)ui.header();
+        if(quickSettings!=null && quickSettings.isShowing())quickSettings.refreshStatus();
     }
     void clockChanged(){
         if(visible && "Automático".equals(shortcuts.getString("theme","Automático"))
@@ -709,7 +724,7 @@ public final class MainActivity extends Activity {
         return new Intent(Intent.ACTION_MAIN).addCategory(category);
     }
 
-    private boolean tryStart(Intent intent) {
+    boolean tryStart(Intent intent) {
         try {
             startActivity(intent);
             return true;

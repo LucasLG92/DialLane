@@ -2,7 +2,7 @@
 
 Lleva tus emisoras favoritas a la pantalla de inicio de la radio Android del coche. Toca una presintonía para escuchar la FM por antena, abre el navegador del móvil desde Conexión o busca una aplicación desde la misma barra lateral. El directorio y los logos van en el APK y funcionan sin Internet.
 
-**[Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/download/v14.6.4/DialLane-14.6.4.apk)** · [Notas de la versión](https://github.com/LucasLG92/DialLane/releases/tag/v14.6.4) · [English](README.md)
+**[Descargar el APK para Android](https://github.com/LucasLG92/DialLane/releases/download/v14.7/DialLane-14.7.apk)** · [Notas de la versión](https://github.com/LucasLG92/DialLane/releases/tag/v14.7) · [English](README.md)
 
 ## Inicio
 
@@ -14,6 +14,8 @@ La emisora y la frecuencia ocupan el panel central. A la derecha, toca la tarjet
 </picture>
 
 [Día](docs/home-es.png) · [Noche](docs/screenshots/es/night/home.png)
+
+Desliza hacia abajo desde la parte superior de cualquier pestaña, o toca la cápsula de Wi‑Fi y Bluetooth, para abrir los ajustes rápidos. Desde ahí puedes elegir una red, abrir los ajustes de Bluetooth y regular el brillo de DialLane. «Usar brillo del sistema» restaura el ajuste de Android.
 
 ## Radio
 
@@ -63,7 +65,7 @@ Elige el tema claro para el día, oscuro u OLED para la noche, o programa a qué
 
 ## Instala DialLane en el coche
 
-1. Descarga el APK firmado y ábrelo con el gestor de archivos de la radio. Desde un ordenador también puedes instalarlo con `adb install -r DialLane-14.6.4.apk`.
+1. Descarga el APK firmado y ábrelo con el gestor de archivos de la radio. Desde un ordenador también puedes instalarlo con `adb install -r DialLane-14.7.apk`.
 2. Con el coche aparcado, abre DialLane desde tu pantalla de inicio habitual. Prueba la FM y una presintonía. En **Conexión**, elige el receptor de CarPlay o Android Auto. En **Ajustes → Audio**, puedes vincular el ecualizador de fábrica.
 3. Cuando hayas comprobado el sonido, los mandos del volante y la cámara de marcha atrás, elige DialLane como aplicación de inicio predeterminada en los ajustes de Android.
 

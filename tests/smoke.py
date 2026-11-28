@@ -60,6 +60,17 @@ shell("settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
 shell("am", "force-stop", "es.sintonia.inicio")
 shell("am", "start", "-W", "-n", "es.sintonia.inicio/.MainActivity")
 locate("Guarda tus emisoras desde Radio.")
+# Pull from inside the clock so the system does not intercept its own screen-edge gesture.
+l, t, r, b = map(int, re.findall(r"-?\d+", locate("Ajustes rápidos").get("bounds")))
+x, start = str((l + r) // 2), (b - t) // 2
+shell("input", "swipe", x, str(start), x, str(start + (b - t) * 2), "250")
+locate("Brillo de DialLane")
+locate("Wi-Fi")
+locate("Bluetooth")
+shell("input", "keyevent", "4")
+locate("Guarda tus emisoras desde Radio.")
+tap("Ajustes rápidos")
+tap("Cerrar")
 tap("Radio")
 # The fixture transmits in Spain, independently of the emulator's system region.
 def choose_country(current, target):

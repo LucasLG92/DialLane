@@ -29,10 +29,10 @@ final class DeviceState {
     }
     void stop(){context.unregisterReceiver(receiver);}
     enum Wifi {
-        OFF(R.string.ui_wifi_off), IDLE(R.string.ui_wifi_idle),
-        LOCAL(R.string.ui_wifi_local), ONLINE(R.string.ui_wifi_online);
-        final int label;
-        Wifi(int label){this.label=label;}
+        OFF(R.string.ui_wifi_off,R.string.quick_off), IDLE(R.string.ui_wifi_idle,R.string.quick_no_network),
+        LOCAL(R.string.ui_wifi_local,R.string.quick_local), ONLINE(R.string.ui_wifi_online,R.string.quick_online);
+        final int label, shortLabel;
+        Wifi(int label,int shortLabel){this.label=label;this.shortLabel=shortLabel;}
     }
 
     Wifi wifi(){

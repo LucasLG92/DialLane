@@ -115,4 +115,16 @@
         <item>CarPlay</item>
         <item>Android Auto</item>
     </string-array>
+    <string name="quick_title">Definições rápidas</string>
+    <string name="quick_wifi">Wi-Fi</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_brightness">Brilho do DialLane</string>
+    <string name="quick_follow">Usar brilho do sistema</string>
+    <string name="quick_display">Definições do ecrã</string>
+    <string name="quick_off">Desativado</string>
+    <string name="quick_no_network">Sem ligação</string>
+    <string name="quick_local">Rede local</string>
+    <string name="quick_online">Online</string>
+    <string name="quick_view">Ver definições</string>
+    <string name="quick_on">Ativado</string>
 </resources>
