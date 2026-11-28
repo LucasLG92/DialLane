@@ -156,8 +156,17 @@ public final class MainActivity extends Activity {
         main.removeCallbacks(restore);main.removeCallbacks(refresh);
         ui.pause();sessions.stop();radio.disconnect();device.stop();vehicle.stop();super.onStop();
     }
-    @Override protected void onDestroy(){grid.close();art.close();super.onDestroy();}
-    @Override public void onBackPressed(){if(!ui.page.equals("Inicio"))ui.navigate("Inicio");else super.onBackPressed();}
+    @Override protected void onResume(){
+        super.onResume();FloatingService.foreground(this,true);ui.syncFloating();
+    }
+    @Override protected void onPause(){
+        ui.floating.collapse();FloatingService.foreground(this,false);super.onPause();
+    }
+    @Override protected void onDestroy(){ui.floating.hide();grid.close();art.close();super.onDestroy();}
+    @Override public void onBackPressed(){
+        if(ui.floating.collapse())return;
+        if(!ui.page.equals("Inicio"))ui.navigate("Inicio");else super.onBackPressed();
+    }
     @Override protected void onNewIntent(Intent i){super.onNewIntent(i);if(i.hasCategory(Intent.CATEGORY_HOME))ui.navigate("Inicio");}
     @Override public void onWindowFocusChanged(boolean focus){
         super.onWindowFocusChanged(focus);

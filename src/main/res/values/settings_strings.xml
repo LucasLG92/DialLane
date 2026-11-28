@@ -127,4 +127,22 @@
     <string name="quick_online">Online</string>
     <string name="quick_view">View settings</string>
     <string name="quick_on">On</string>
+    <string name="float_title">Floating controls</string>
+    <string name="float_hint">Tap for controls or drag to move</string>
+    <string name="float_volume">Media volume</string>
+    <string name="float_lower">Lower volume</string>
+    <string name="float_raise">Raise volume</string>
+    <string name="float_back">Back</string>
+    <string name="float_fixed">Fixed</string>
+    <string name="float_blocked">This control is unavailable on this device.</string>
+    <string name="float_show">Show floating button</string>
+    <string name="float_position">Button position</string>
+    <string name="float_other">Use over other apps</string>
+    <string name="float_service_description">Shows a movable button for volume, Back and DialLane Home over other apps. Works locally without reading screen content.</string>
+    <string-array name="float_corners">
+        <item>Top left</item>
+        <item>Top right</item>
+        <item>Bottom left</item>
+        <item>Bottom right</item>
+    </string-array>
 </resources>

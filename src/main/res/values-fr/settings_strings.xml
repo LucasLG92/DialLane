@@ -127,4 +127,22 @@
     <string name="quick_online">En ligne</string>
     <string name="quick_view">Voir les réglages</string>
     <string name="quick_on">Activé</string>
+    <string name="float_title">Commandes flottantes</string>
+    <string name="float_hint">Touchez pour ouvrir ou faites glisser pour déplacer</string>
+    <string name="float_volume">Volume multimédia</string>
+    <string name="float_lower">Baisser le volume</string>
+    <string name="float_raise">Monter le volume</string>
+    <string name="float_back">Retour</string>
+    <string name="float_fixed">Fixe</string>
+    <string name="float_blocked">Cette commande est indisponible sur cet appareil.</string>
+    <string name="float_show">Afficher le bouton flottant</string>
+    <string name="float_position">Position du bouton</string>
+    <string name="float_other">Utiliser sur les autres applis</string>
+    <string name="float_service_description">Affiche un bouton mobile pour le volume, le retour et l’accueil de DialLane par-dessus les autres applis. Fonctionne hors ligne sans lire le contenu de l’écran.</string>
+    <string-array name="float_corners">
+        <item>En haut à gauche</item>
+        <item>En haut à droite</item>
+        <item>En bas à gauche</item>
+        <item>En bas à droite</item>
+    </string-array>
 </resources>

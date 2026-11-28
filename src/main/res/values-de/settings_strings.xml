@@ -127,4 +127,22 @@
     <string name="quick_online">Online</string>
     <string name="quick_view">Einstellungen öffnen</string>
     <string name="quick_on">Ein</string>
+    <string name="float_title">Schwebende Steuerung</string>
+    <string name="float_hint">Zum Öffnen tippen oder zum Verschieben ziehen</string>
+    <string name="float_volume">Medienlautstärke</string>
+    <string name="float_lower">Leiser</string>
+    <string name="float_raise">Lauter</string>
+    <string name="float_back">Zurück</string>
+    <string name="float_fixed">Fest</string>
+    <string name="float_blocked">Diese Steuerung ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="float_show">Schwebende Taste anzeigen</string>
+    <string name="float_position">Position der Taste</string>
+    <string name="float_other">Über anderen Apps verwenden</string>
+    <string name="float_service_description">Zeigt eine verschiebbare Taste für Lautstärke, Zurück und die DialLane-Startseite über anderen Apps an. Funktioniert offline und liest keine Bildschirminhalte.</string>
+    <string-array name="float_corners">
+        <item>Oben links</item>
+        <item>Oben rechts</item>
+        <item>Unten links</item>
+        <item>Unten rechts</item>
+    </string-array>
 </resources>

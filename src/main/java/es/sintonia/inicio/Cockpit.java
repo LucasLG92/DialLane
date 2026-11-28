@@ -32,15 +32,27 @@ final class Cockpit {
     private HomePanel home;
     private RadioPanel tuner;
     private ConnectionPanel connections;
+    FloatingControls floating;
     final Options.State settings=new Options.State();
     Cockpit(MainActivity host){a=host;}
     void build(){
         d=new Design(a,a.prefs());
+        if(floating!=null)floating.hide();
+        FrameLayout layer=new FrameLayout(a){
+            @Override public boolean dispatchTouchEvent(MotionEvent e){
+                if(e.getActionMasked()==MotionEvent.ACTION_DOWN && floating!=null)
+                    floating.outside(e.getX()-getPaddingLeft(),e.getY()-getPaddingTop());
+                return super.dispatchTouchEvent(e);
+            }
+        };
+        layer.setBackgroundColor(d.background);
         root=new PanelSwipeLayout(a,true,a::openQuickSettings);
         root.setOrientation(LinearLayout.HORIZONTAL);root.setBackgroundColor(d.background);
-        if(android.os.Build.VERSION.SDK_INT>=30)root.setOnApplyWindowInsetsListener((v,i)->{
+        if(android.os.Build.VERSION.SDK_INT>=30)layer.setOnApplyWindowInsetsListener((v,i)->{
             android.graphics.Insets b=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
-            v.setPadding(b.left,b.top,b.right,b.bottom);return i;
+            v.setPadding(b.left,b.top,b.right,b.bottom);
+            if(floating!=null)v.post(floating::boundsChanged);
+            return i;
         });
         boolean compact=width()<760;
         rail=d.box(true);
@@ -54,7 +66,14 @@ final class Cockpit {
         pageName=d.heading(pageLabel(),compact?25:34);
         pageName.setGravity(Gravity.CENTER_VERTICAL);body.addView(pageName,new LinearLayout.LayoutParams(-1,d.dp(compact?54:74)));
         content=d.box(true);body.addView(content,new LinearLayout.LayoutParams(-1,0,1));
-        a.setContentView(root); drawPage(false);
+        layer.addView(root,new FrameLayout.LayoutParams(-1,-1));
+        floating=new FloatingControls(d,layer,null,a::onBackPressed,()->navigate("Inicio"));
+        a.setContentView(layer); drawPage(false);
+        syncFloating();
+    }
+    void syncFloating(){
+        if(a.prefs().getBoolean(FloatingControls.ENABLED,true))floating.show();
+        else floating.hide();
     }
     int width(){return a.getResources().getConfiguration().screenWidthDp;}
     int height(){return a.getResources().getConfiguration().screenHeightDp;}

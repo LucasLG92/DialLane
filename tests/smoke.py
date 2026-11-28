@@ -72,6 +72,12 @@ locate("Guarda tus emisoras desde Radio.")
 tap("Ajustes rápidos")
 tap("Cerrar")
 tap("Radio")
+tap("Controles flotantes")
+locate("Bajar volumen")
+locate("Subir volumen")
+tap("Atrás")
+locate("Guarda tus emisoras desde Radio.")
+tap("Radio")
 # The fixture transmits in Spain, independently of the emulator's system region.
 def choose_country(current, target):
     tap("Opciones de radio")

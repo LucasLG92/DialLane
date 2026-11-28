@@ -127,4 +127,22 @@
     <string name="quick_online">Online</string>
     <string name="quick_view">Ver definições</string>
     <string name="quick_on">Ativado</string>
+    <string name="float_title">Controlos flutuantes</string>
+    <string name="float_hint">Toque para abrir ou arraste para mover</string>
+    <string name="float_volume">Volume multimédia</string>
+    <string name="float_lower">Baixar volume</string>
+    <string name="float_raise">Aumentar volume</string>
+    <string name="float_back">Voltar</string>
+    <string name="float_fixed">Fixo</string>
+    <string name="float_blocked">Este controlo não está disponível neste dispositivo.</string>
+    <string name="float_show">Mostrar botão flutuante</string>
+    <string name="float_position">Posição do botão</string>
+    <string name="float_other">Usar sobre outras aplicações</string>
+    <string name="float_service_description">Mostra um botão móvel para o volume, Voltar e o Início do DialLane sobre outras aplicações. Funciona sem Internet e sem ler o conteúdo do ecrã.</string>
+    <string-array name="float_corners">
+        <item>Em cima à esquerda</item>
+        <item>Em cima à direita</item>
+        <item>Em baixo à esquerda</item>
+        <item>Em baixo à direita</item>
+    </string-array>
 </resources>

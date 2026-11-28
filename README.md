@@ -2,11 +2,11 @@
 
 Bring your favorite FM stations to the home screen of your Android head unit. Tap a preset to tune in, switch to your phone receiver for navigation, or open a car app from the same sidebar. The FM directory and station logos travel with you, even when the car is offline.
 
-**[Download the Android APK](https://github.com/LucasLG92/DialLane/releases/download/v14.7/DialLane-14.7.apk)** · [Release notes](https://github.com/LucasLG92/DialLane/releases/tag/v14.7) · [Español](README.es.md)
+**[Download the Android APK](https://github.com/LucasLG92/DialLane/releases/download/v14.8/DialLane-14.8.apk)** · [Release notes](https://github.com/LucasLG92/DialLane/releases/tag/v14.8) · [Español](README.es.md)
 
 ## Home
 
-See the station and frequency in the player. Tap a preset card on the right to tune in. A colored stripe marks the station on air. Three large controls let you move to the previous station, silence or resume FM, and move to the next. Adjust the volume with the controls on your head unit.
+See the station and frequency in the player. Tap a preset card on the right to tune in. A colored stripe marks the station on air. Three large controls let you move to the previous station, silence or resume FM, and move to the next. Tap the floating speaker for media volume, Back and Home. Drag it to a comfortable spot. To use it over other apps, open Settings → System → Use over other apps and enable Floating controls in Android Accessibility settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/en/night/home.png">
@@ -65,7 +65,7 @@ Choose a light dashboard for daylight, Dark or OLED for night driving, or set th
 
 ## Install on your head unit
 
-1. Download the signed APK and open it with the head unit’s file manager. From a computer, you can also install it with `adb install -r DialLane-14.7.apk`.
+1. Download the signed APK and open it with the head unit’s file manager. From a computer, you can also install it with `adb install -r DialLane-14.8.apk`.
 2. With the car parked, open DialLane from your current launcher. Try the radio and a saved preset. In **Connection**, select your CarPlay or Android Auto receiver. In **Settings → Audio**, you can link the factory equalizer.
 3. When the sound, steering-wheel buttons and reversing camera work as expected, choose DialLane as the default Home app in Android Settings.
 

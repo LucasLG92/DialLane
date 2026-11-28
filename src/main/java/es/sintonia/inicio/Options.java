@@ -107,6 +107,10 @@ final class Options {
                 entry(a.getString(R.string.opt_default_home),a::homeSettings);
                 break;
             case SYSTEM:
+                section(a.getString(R.string.float_title));
+                toggle(a.getString(R.string.float_show),FloatingControls.ENABLED,true);
+                entry(a.getString(R.string.float_position),this::placeFloating);
+                entry(a.getString(R.string.float_other),()->a.setting(Settings.ACTION_ACCESSIBILITY_SETTINGS));
                 section(a.getString(R.string.opt_device));
                 language();
                 entry(a.getString(R.string.opt_diagnostics),null,R.drawable.icon_settings,a::diagnostics);
@@ -272,6 +276,13 @@ final class Options {
             prefs.edit().putString("preferred",values[i]).apply();q.dismiss();a.restyle();
         }).show());
     }
+    private void placeFloating(){
+        a.dialog().setTitle(R.string.float_position).setItems(R.array.float_corners,(dialog,which)->{
+            prefs.edit().putFloat(FloatingControls.X,which%2==0?0f:1f)
+                    .putFloat(FloatingControls.Y,which<2?0f:1f).apply();
+            a.ui.syncFloating();
+        }).setNegativeButton(R.string.cancel,null).show();
+    }
     private void level(String label,String key,int fallback,int[] values,String[] names){
         int current=prefs.getInt(key,fallback),selected=0;
         for(int i=0;i<values.length;i++)if(values[i]==current)selected=i;
@@ -290,6 +301,7 @@ final class Options {
         s.setTrackTintList(new ColorStateList(states,new int[]{Design.mix(d.surface,d.accent,.42f),d.border}));s.setOnCheckedChangeListener((b,on)->{
             prefs.edit().putBoolean(key,on).apply();if(key.equals("schedule")||key.equals("dynamic"))a.restyle();
             if(key.equals("rememberVolume")&&on)a.persistVolume();
+            if(key.equals(FloatingControls.ENABLED))a.ui.syncFloating();
         });row(s);
     }
     private View timeButton(boolean day){

@@ -38,6 +38,15 @@ final class AppLanguage {
         return context.getSharedPreferences("atajos", Context.MODE_PRIVATE);
     }
 
+    static Context serviceContext(Context base) {
+        String tag = Build.VERSION.SDK_INT >= 33 ? Platform.language(base)
+                : preferences(base).getString(KEY,"");
+        if (tag.isEmpty()) return base;
+        Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(Locale.forLanguageTag(tag));
+        return base.createConfigurationContext(config);
+    }
+
     static void configure(MainActivity activity, Context base) {
         SharedPreferences prefs = preferences(base);
         String saved = prefs.getString(KEY, "");
